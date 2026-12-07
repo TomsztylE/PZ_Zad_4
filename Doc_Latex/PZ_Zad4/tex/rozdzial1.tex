@@ -1,6 +1,6 @@
 \section{Ogólne określenie wymagań}
 
-Głównym celem opisywanego projektu (oznaczanego jako P4) jest zaprojektowanie, implementacja oraz weryfikacja działania klasy \texttt{matrix}, reprezentującej macierz kwadratową o wymiarach $n \times n$ w języku C++. Zadanie zrealizowano w zespole dwuosobowym przez \textbf{Tomasza Jelito} oraz \textbf{Jakuba Bastę} z wykorzystaniem inteligentnych wskaźników do zarządzania pamięcią dynamiczną oraz przy wsparciu narzędzia \textbf{GitHub Copilot}.
+Głównym celem opisywanego projektu (oznaczanego jako P4) jest zaprojektowanie, implementacja oraz weryfikacja działania klasy \texttt{matrix}, reprezentującej macierz kwadratową o wymiarach $n \times n$ w języku C++. Zadanie zrealizowano w zespole dwuosobowym przez \textbf{Tomasza Jelito} oraz \textbf{Jakuba Bastę} z wykorzystaniem inteligentnych wskaźników do zarządzania pamięcią dynamiczną oraz przy wsparciu asystenta programistycznego \textbf{GitHub Copilot}.
 
 \subsection{Cele i założenia projektu}
 
@@ -12,7 +12,7 @@ Poniżej przedstawiono kluczowe wytyczne technologiczne i funkcjonalne, które m
     \item \textbf{Komplet metod i operatorów:} Zaimplementowanie wszystkich wymaganych konstruktorów, destruktora, metody \texttt{alokuj(int n)}, metod wypełniających i przekształcających zawartość macierzy (\texttt{wstaw}, \texttt{pokaz}, \texttt{dowroc}, \texttt{losuj}, \texttt{diagonalna}, \texttt{diagonalna\_k}, \texttt{kolumna}, \texttt{wiersz}, \texttt{przekatna}, \texttt{pod\_przekatna}, \texttt{nad\_przekatna}, \texttt{szachownica}) oraz przeładowanych operatorów arytmetycznych, przyrostkowych, złożonych, strumieniowych i porównania.
     \item \textbf{Separacja plików i obsługa plików zewnętrznych:} Umieszczenie definicji klasy \texttt{matrix} w osobnym pliku nagłówkowym i źródłowym, wydzielenie funkcji \texttt{main} do osobnego pliku oraz wczytywanie danych wejściowych z pliku tekstowego \texttt{dane.txt}.
     \item \textbf{Testy dla dużych rozmiarów i zabezpieczenie mnożenia:} Przetestowanie programu na macierzach o wymiarze co najmniej $n = 30$ oraz zabezpieczenie programu przed próbą mnożenia macierzy o różnych wymiarach.
-    \item \textbf{Praca w zespole z GitHub Copilot i dokumentacja:} Realizacja projektu w parze w oparciu o wspólne repozytorium GitHub, wykorzystanie wtyczki GitHub Copilot, opisanie napotkanych błędów AI w rozdziale o implementacji, archiwizacja wydanych promptów (ze względu na prawa autorskie) oraz wygenerowanie dokumentacji w narzędziach Doxygen i \LaTeX.
+    \item \textbf{Praca w zespole z GitHub Copilot i dokumentacja:} Realizacja projektu w parze w oparciu o wspólne repozytorium GitHub, wykorzystanie wtyczki GitHub Copilot, opisanie napotkanych błędów AI w rozdziale o implementacji, archiwizacja wydanych promptów (ze względu na prawa autorskie) oraz wygenerowanie dokumentacji w narzędziach Doxygen (skompilowanej do formatu PDF w Overleaf) i \LaTeX.
 \end{itemize}
 
 \subsection{Środowisko technologiczne oraz podział pracy w parze}
@@ -21,9 +21,9 @@ Prace nad projektem odbywały się przy użyciu poniższego zestawu oprogramowan
 
 \begin{itemize}
     \item \textbf{Język programowania:} C++ (standard C++20 w środowisku Visual Studio).
-    \item \textbf{Środowisko programistyczne (IDE):} Microsoft Visual Studio z zainstalowanym i zautoryzowanym rozszerzeniem \textbf{GitHub Copilot} (aktywowanym w ramach pakietu studenckiego GitHub).
+    \item \textbf{Środowisko programistyczne (IDE):} Microsoft Visual Studio z zainstalowanym i zautoryzowanym rozszerzeniem \textbf{GitHub Copilot} oraz \textbf{GitHub Copilot Chat} (aktywowanym w ramach pakietu studenckiego GitHub).
     \item \textbf{Kontrola wersji:} Git oraz wspólne zdalne repozytorium GitHub.
-    \item \textbf{Generator dokumentacji:} Doxygen oraz system składu tekstu \LaTeX\ (Overleaf).
+    \item \textbf{Generator dokumentacji:} Doxygen (eksport do plików \LaTeX\ i kompilacja do formatu PDF za pośrednictwem platformy Overleaf) oraz główne sprawozdanie projektowe w systemie \LaTeX.
 \end{itemize}
 
 Powiązania pomiędzy poszczególnymi narzędziami wykorzystanymi w trakcie realizacji projektu oraz przepływ artefaktów pomiędzy nimi przedstawiono na rysunku \ref{fig:ekosystem}.
@@ -35,15 +35,15 @@ Powiązania pomiędzy poszczególnymi narzędziami wykorzystanymi w trakcie real
         \node[draw, rounded corners, fill=purple!8, minimum width=4.2cm, minimum height=1.3cm, align=center] (copilot) at (7.5, 3.2) {\textbf{GitHub Copilot}\\Generowanie kodu i prompty};
         \node[draw, ellipse, fill=yellow!15, minimum width=4.8cm, minimum height=1.5cm, align=center] (code) at (3.75, 1.4) {\textbf{Kod źródłowy C++}\\\texttt{matrix.h / matrix.cpp / main.cpp}};
         \node[draw, rounded corners, fill=green!8, minimum width=4.2cm, minimum height=1.3cm, align=center] (git) at (0, -0.5) {\textbf{Git \& GitHub}\\Praca dwuosobowa i commity};
-        \node[draw, rounded corners, fill=blue!8, minimum width=4.2cm, minimum height=1.3cm, align=center] (dox) at (7.5, -0.5) {\textbf{Doxygen}\\Analiza komentarzy HTML};
-        \node[draw, rounded corners, fill=cyan!10, minimum width=4.8cm, minimum height=1.3cm, align=center] (latex) at (3.75, -2.3) {\textbf{Overleaf / \LaTeX}\\Skład dokumentacji PDF};
+        \node[draw, rounded corners, fill=blue!8, minimum width=4.2cm, minimum height=1.3cm, align=center] (dox) at (7.5, -0.5) {\textbf{Doxygen + Overleaf}\\Dokumentacja kodu w PDF};
+        \node[draw, rounded corners, fill=cyan!10, minimum width=4.8cm, minimum height=1.3cm, align=center] (latex) at (3.75, -2.3) {\textbf{TeXstudio / \LaTeX}\\Sprawozdanie końcowe PDF};
 
         \draw[->, thick] (vs) -- node[left, font=\scriptsize] {budowanie} (code);
         \draw[->, thick] (copilot) -- node[right, font=\scriptsize] {wsparcie AI} (code);
         \draw[->, thick] (code) -- node[left, font=\scriptsize] {push / pull} (git);
-        \draw[->, thick] (code) -- node[right, font=\scriptsize] {eksport HTML} (dox);
+        \draw[->, thick] (code) -- node[right, font=\scriptsize] {eksport \texttt{latex/}} (dox);
         \draw[->, thick] (git) -- node[below left, font=\scriptsize] {historia zmian} (latex);
-        \draw[->, thick] (dox) -- node[below right, font=\scriptsize] {zrzuty / opis} (latex);
+        \draw[->, thick] (dox) -- node[below right, font=\scriptsize] {zrzuty / PDF} (latex);
     \end{tikzpicture}
     \caption{Ekosystem narzędzi programistycznych oraz przepływ artefaktów w projekcie P4}
     \label{fig:ekosystem}
@@ -67,9 +67,9 @@ Prace projektowe podzielono równomiernie pomiędzy obu autorów w formie naprze
         \hline
         Tura 4 & \textbf{Jakub Basta} & Uzupełnienie \texttt{main.cpp} o testy wszystkich operatorów, test mnożenia macierzy $30 \times 30$ wczytanych z pliku oraz test obsługi wyjątków dla różnych wymiarów. \\
         \hline
-        Tura 5 & \textbf{Tomasz Jelito} & Konfiguracja pliku \texttt{Doxyfile} i wygenerowanie kompletnej dokumentacji kodu źródłowego w narzędziu Doxygen. \\
+        Tura 5 & \textbf{Tomasz Jelito} & Wygenerowanie dokumentacji kodu w narzędziu Doxygen (eksport do \LaTeX) i kompilacja dokumentacji do pliku PDF za pomocą serwisu Overleaf. \\
         \hline
-        Tura 6 & \textbf{Jakub Basta} & Przygotowanie sprawozdania końcowego w systemie \LaTeX, zebranie zrzutów ekranu, opis błędów AI oraz zestawienie promptów obu osób. \\
+        Tura 6 & \textbf{Jakub Basta} & Przygotowanie sprawozdania końcowego w systemie \LaTeX, zebranie zrzutów ekranu, opis działania GitHub Copilot, błędów AI oraz zestawienie promptów obu osób. \\
         \hline
     \end{tabular}
 \end{table}
