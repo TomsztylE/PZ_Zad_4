@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.16)  7 DEC 2026 22:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.16)  7 DEC 2026 22:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1502,6 +1502,11 @@ LaTeX Font Info:    Trying to load font information for OT4+cmtt on input line
 (C:\Users\Tomsztyl\AppData\Local\Programs\MiKTeX\tex/latex/polski\ot4cmtt.fd
 File: ot4cmtt.fd 2008/02/24 v1.2.1 Font defs for fonts PL (MW)
 )
+Overfull \hbox (37.83063pt too wide) in paragraph at lines 20--20
+ [][] [][][]\OT4/cmss/m/n/12 Przeªadowane ope-ra-tory, bu-for cy-kliczny i kon-
+trola wy-mia-rów (\OT4/cmtt/m/n/12 matrix.cpp\OT4/cmss/m/n/12 )[][] []  
+ []
+
 [2{C:/Users/Tomsztyl/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/pl/pltt.enc}
 ])
 \tf@toc=\write7
@@ -1543,9 +1548,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 64--65
  []
 
 ) (tex/rozdzial2.tex
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1556,7 +1558,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [6]
 
 LaTeX Font Warning: Font shape `OT4/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `OT4/cmtt/m/n' tried instead on input line 37.
+(Font)              Font shape `OT4/cmtt/m/n' tried instead on input line 39.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1566,43 +1568,43 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [7]
-Underfull \hbox (badness 6477) in paragraph at lines 71--71
+Underfull \hbox (badness 6477) in paragraph at lines 73--73
 []|\OT4/cmr/bx/n/12 Semantyka wªa-
  []
 
 
-Overfull \hbox (5.53778pt too wide) in paragraph at lines 73--73
+Overfull \hbox (5.53778pt too wide) in paragraph at lines 75--75
 []|\OT4/cmtt/m/n/12 std::unique[]ptr| 
  []
 
 
-Underfull \hbox (badness 3646) in paragraph at lines 73--74
+Underfull \hbox (badness 3646) in paragraph at lines 75--76
 \OT4/cmr/m/n/12 Wy-brany jako gªówny me-cha-nizm
  []
 
 
-Overfull \hbox (5.53778pt too wide) in paragraph at lines 75--75
+Overfull \hbox (5.53778pt too wide) in paragraph at lines 77--77
 []|\OT4/cmtt/m/n/12 std::shared[]ptr| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 75--75
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
 []|\OT4/cmr/m/n/12 Wspóªdzielona
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 75--75
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
 \OT4/cmr/m/n/12 wªa-sno±¢ (\OT4/cmr/m/it/12 sha-red
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 77--77
+Underfull \hbox (badness 10000) in paragraph at lines 79--79
 []|\OT4/cmr/m/n/12 Sªaby ob-ser-wa-tor
  []
 
 
 LaTeX Font Warning: Font shape `OT4/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `OT4/cmtt/m/n' tried instead on input line 84.
+(Font)              Font shape `OT4/cmtt/m/n' tried instead on input line 86.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1614,7 +1616,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [8]
 
 LaTeX Font Warning: Font shape `OT4/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `OT4/cmtt/m/n' tried instead on input line 97.
+(Font)              Font shape `OT4/cmtt/m/n' tried instead on input line 99.
 
 ) (tex/rozdzial3.tex
 Overfull \hbox (2.25975pt too wide) in paragraph at lines 9--10
@@ -1636,20 +1638,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [9]
-<png/vs_struktura.png, id=247, 260.47313pt x 687.31781pt>
+<png/vs_struktura.png, id=273, 260.47313pt x 687.31781pt>
 File: png/vs_struktura.png Graphic file (type png)
 <use png/vs_struktura.png>
 Package pdftex.def Info: png/vs_struktura.png  used on input line 22.
-(pdftex.def)             Requested size: 204.85802pt x 540.56297pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[10 <./png/vs_struktura.png>]
+(pdftex.def)             Requested size: 80.86903pt x 213.39143pt.
 LaTeX Font Info:    Trying to load font information for OMS+cmtt on input line 
 46.
 LaTeX Font Info:    No file OMScmtt.fd. on input line 46.
@@ -1660,7 +1653,7 @@ LaTeX Font Warning: Font shape `OMS/cmtt/m/n' undefined
 (Font)              for symbol `textbraceleft' on input line 46.
 
 
-Underfull \hbox (badness 3735) in paragraph at lines 57--57
+Underfull \hbox (badness 4967) in paragraph at lines 57--57
 []\OT4/cmtt/m/n/8 + operator==(m : const matrix&) : bool \OMS/cmtt/m/n/8 f\OT4/
 cmtt/m/n/8 const\OMS/cmtt/m/n/8 g\OT4/cmtt/m/n/8 ,  operator>(...) : bool \OMS/
 cmtt/m/n/8 f\OT4/cmtt/m/n/8 const\OMS/cmtt/m/n/8 g\OT4/cmtt/m/n/8 , 
@@ -1707,17 +1700,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 89--89
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[11]
 Overfull \hbox (0.4799pt too wide) in paragraph at lines 102--103
 []\OT4/cmr/m/n/12 testy jed-nost-kowe wszyst-kich kon-struk-to-rów oraz me-tod 
 wy-peª-nia-j¡-cych i prze-
@@ -1730,10 +1712,35 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
+[10 <./png/vs_struktura.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48892pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48892pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
+
+[11]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48892pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48892pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
+
 [12]) (tex/rozdzial4.tex
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 18.
- (kod/matrix.h
+Overfull \hbox (3.32262pt too wide) in paragraph at lines 9--10
+[]\OT4/cmtt/m/n/12 main.cpp \OT4/cmr/m/n/12 | gªówny plik uru-cho-mie-niowy ob-
+sªu-gu-j¡cy plik wej-±ciowy \OT4/cmtt/m/n/12 dane.txt
+ []
+
+
+Overfull \hbox (5.01776pt too wide) in paragraph at lines 18--19
+\OT4/cmr/m/n/12 bloku (\OT4/cmtt/m/n/12 pojemnosc\OT4/cmr/m/n/12 ) oraz in-te-l
+i-gentny wska¹-nik \OT4/cmtt/m/n/12 std::unique[]ptr<int[]> dane\OT4/cmr/m/n/12
+ , który
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1742,8 +1749,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [13]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
+(C:\Users\Tomsztyl\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.st
+y
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+(C:\Users\Tomsztyl\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.st
+y
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+(C:\Users\Tomsztyl\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 20.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1753,9 +1771,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [14]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1763,13 +1778,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[15])
-Overfull \hbox (1.98238pt too wide) in paragraph at lines 20--21
-[]\OT4/cmr/m/n/12 Na li-stingu [][]2[][] za-miesz-czono peªn¡ im-ple-men-ta-cj¦
- me-tod i ope-ra-to-rów klasy \OT4/cmtt/m/n/12 matrix
- []
-
-(kod/matrix.cpp
+[15]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1778,8 +1787,22 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [16]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Overfull \hbox (43.96996pt too wide) in paragraph at lines 167--167
+[]\OT4/cmr/bx/n/12 Przeªadowane ope-ra-tory, bu-for cy-kliczny i kon-trola wy-m
+ia-rów (\OT4/cmtt/m/n/12 matrix.cpp\OT4/cmr/bx/n/12 ) 
+ []
 
+
+Overfull \hbox (38.66306pt too wide) in paragraph at lines 169--170
+\OT4/cmr/m/n/12 cy-fi-ka-cji, aby ope-ra-tor mno-»e-nia ma-cie-rzy zwra-caª re-
+fe-ren-cj¦ (\OT4/cmtt/m/n/12 matrix& operator*(matrix&
+ []
+
+
+Overfull \hbox (12.08896pt too wide) in paragraph at lines 169--170
+\OT4/cmtt/m/n/12 m)\OT4/cmr/m/n/12 ), za-sto-so-wano 4-elementowy sta-tyczny bu
+-for cy-kliczny (\OT4/cmtt/m/n/12 static matrix bufor[4]\OT4/cmr/m/n/12 ),
+ []
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1789,9 +1812,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [17]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1800,9 +1820,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [18]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1811,8 +1828,22 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [19]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Overfull \hbox (4.11163pt too wide) in paragraph at lines 252--253
+[]\OT4/cmr/bx/n/12 Autouzupeªnianie w cza-sie rze-czy-wi-stym (\OT4/cmr/bx/it/1
+2 In-line Code Com-ple-tions\OT4/cmr/bx/n/12 ):
+ []
 
+<png/copilot_chat_prompt.png, id=521, 258.21469pt x 697.10437pt>
+File: png/copilot_chat_prompt.png Graphic file (type png)
+<use png/copilot_chat_prompt.png>
+Package pdftex.def Info: png/copilot_chat_prompt.png  used on input line 264.
+(pdftex.def)             Requested size: 161.3956pt x 435.72107pt.
+
+Overfull \hbox (61.08705pt too wide) in paragraph at lines 274--276
+\OT4/cmtt/m/n/12 *\OT4/cmr/bx/n/12 : \OT4/cmr/m/n/12 Wy-ma-ga-nia za-da-nia okr
+e-±laj¡ sy-gna-tury ope-ra-to-rów jako \OT4/cmtt/m/n/12 matrix& operator+(matri
+x&
+ []
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1822,9 +1853,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [20]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1832,10 +1860,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[21]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+[21 <./png/copilot_chat_prompt.png>]
+Overfull \hbox (2.6688pt too wide) in paragraph at lines 277--279
+\OT4/cmr/m/n/12 z ko-mu-ni-ka-tem \OT4/cmtt/m/n/12 C2666: overloaded functions 
+have similar conversions
+ []
 
-
+<png/copilot_blad.png, id=539, 259.7203pt x 709.14937pt>
+File: png/copilot_blad.png Graphic file (type png)
+<use png/copilot_blad.png>
+Package pdftex.def Info: png/copilot_blad.png  used on input line 316.
+(pdftex.def)             Requested size: 159.58238pt x 435.72932pt.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1844,9 +1879,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
 [22]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -1854,161 +1886,28 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[23]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[24]) (kod/main.cpp
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[25]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[26]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[27])
-Overfull \hbox (4.11163pt too wide) in paragraph at lines 38--39
-[]\OT4/cmr/bx/n/12 Autouzupeªnianie w cza-sie rze-czy-wi-stym (\OT4/cmr/bx/it/1
-2 In-line Code Com-ple-tions\OT4/cmr/bx/n/12 ):
- []
-
-<png/copilot_chat_prompt.png, id=937, 258.21469pt x 697.10437pt>
-File: png/copilot_chat_prompt.png Graphic file (type png)
-<use png/copilot_chat_prompt.png>
-Package pdftex.def Info: png/copilot_chat_prompt.png  used on input line 50.
-(pdftex.def)             Requested size: 392.64725pt x 1060.1415pt.
-
-Underfull \vbox (badness 3826) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[28]
-Overfull \vbox (402.71848pt too high) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[29 <./png/copilot_chat_prompt.png>]
-Overfull \hbox (61.08705pt too wide) in paragraph at lines 60--62
-\OT4/cmtt/m/n/12 *\OT4/cmr/bx/n/12 : \OT4/cmr/m/n/12 Wy-ma-ga-nia za-da-nia okr
-e-±laj¡ sy-gna-tury ope-ra-to-rów jako \OT4/cmtt/m/n/12 matrix& operator+(matri
-x&
- []
-
-
-Overfull \hbox (2.6688pt too wide) in paragraph at lines 63--65
-\OT4/cmr/m/n/12 z ko-mu-ni-ka-tem \OT4/cmtt/m/n/12 C2666: overloaded functions 
-have similar conversions
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[30]
-<png/copilot_blad.png, id=967, 259.7203pt x 709.14937pt>
-File: png/copilot_blad.png Graphic file (type png)
-<use png/copilot_blad.png>
-Package pdftex.def Info: png/copilot_blad.png  used on input line 98.
-(pdftex.def)             Requested size: 384.1096pt x 1048.78885pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[31]
-Overfull \vbox (391.36583pt too high) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[32 <./png/copilot_blad.png>]
-Overfull \hbox (41.30766pt too wide) in paragraph at lines 107--108
+[23 <./png/copilot_blad.png>]
+Overfull \hbox (41.30766pt too wide) in paragraph at lines 325--326
 \OT4/cmr/m/n/12 cierz we-dªug pro-stych re-guª in-dek-so-wych (\OT4/cmtt/m/n/12
  przekatna\OT4/cmr/m/n/12 , \OT4/cmtt/m/n/12 pod[]przekatna\OT4/cmr/m/n/12 , \O
 T4/cmtt/m/n/12 nad[]przekatna\OT4/cmr/m/n/12 ,
  []
 
-<png/konsola_wynik.png, id=982, 1442.38875pt x 737.75626pt>
+<png/konsola_wynik.png, id=558, 1442.38875pt x 737.75626pt>
 File: png/konsola_wynik.png Graphic file (type png)
 <use png/konsola_wynik.png>
-Package pdftex.def Info: png/konsola_wynik.png  used on input line 123.
-(pdftex.def)             Requested size: 392.64725pt x 200.82915pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48892pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48892pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
-
-[33]
-<png/git_commits.png, id=992, 997.47656pt x 570.63188pt>
+Package pdftex.def Info: png/konsola_wynik.png  used on input line 341.
+(pdftex.def)             Requested size: 392.64148pt x 200.82915pt.
+<png/doxygen_pdf.png, id=562, 597.73312pt x 641.39626pt>
+File: png/doxygen_pdf.png Graphic file (type png)
+<use png/doxygen_pdf.png>
+Package pdftex.def Info: png/doxygen_pdf.png  used on input line 354.
+(pdftex.def)             Requested size: 392.65358pt x 421.33609pt.
+<png/git_commits.png, id=564, 997.47656pt x 570.63188pt>
 File: png/git_commits.png Graphic file (type png)
 <use png/git_commits.png>
-Package pdftex.def Info: png/git_commits.png  used on input line 149.
-(pdftex.def)             Requested size: 392.64725pt x 224.61783pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
+Package pdftex.def Info: png/git_commits.png  used on input line 367.
+(pdftex.def)             Requested size: 392.63672pt x 224.61783pt.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -2016,228 +1915,228 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[34 <./png/konsola_wynik.png>]
-Overfull \hbox (2.28929pt too wide) in paragraph at lines 162--162
+[24]
+Overfull \hbox (2.28929pt too wide) in paragraph at lines 380--380
 []|\OT4/cmr/bx/n/12 Lp.| 
  []
 
 
-Overfull \hbox (2.28929pt too wide) in paragraph at lines 166--166
+Overfull \hbox (2.28929pt too wide) in paragraph at lines 384--384
 []|\OT4/cmr/bx/n/12 Lp.| 
  []
 
 
-Underfull \hbox (badness 5490) in paragraph at lines 171--171
+Underfull \hbox (badness 5490) in paragraph at lines 389--389
 []|\OT4/cmr/m/n/12 Tomasz Je-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 171--171
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
 []|\OT4/cmr/m/it/12 ÿNapisz de-kla-ra-cj¦ klasy
  []
 
 
-Underfull \hbox (badness 5064) in paragraph at lines 171--171
+Underfull \hbox (badness 5064) in paragraph at lines 389--389
 \OT4/cmr/m/it/12 ma-trix w C++ prze-cho-wu-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 171--171
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
 \OT4/cmr/m/it/12 j¡-cej ma-cierz kwa-dra-tow¡
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 171--171
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
 \OT4/cmr/m/it/12 n x n w ta-blicy jed-no-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 171--171
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
 \OT4/cmr/m/it/12 wy-mia-ro-wej za-rz¡-dza-nej
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 171--171
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
 \OT4/cmr/m/it/12 przez std::unique[]ptr<int[]>
  []
 
 
-Underfull \hbox (badness 7116) in paragraph at lines 171--171
+Underfull \hbox (badness 7116) in paragraph at lines 389--389
 \OT4/cmr/m/it/12 z kon-struk-to-rami i me-tod¡
  []
 
 
-Underfull \hbox (badness 5490) in paragraph at lines 173--173
+Underfull \hbox (badness 5490) in paragraph at lines 391--391
 []|\OT4/cmr/m/n/12 Tomasz Je-
  []
 
 
-Underfull \hbox (badness 2608) in paragraph at lines 173--173
+Underfull \hbox (badness 2608) in paragraph at lines 391--391
 []|\OT4/cmr/m/it/12 ÿZaimplementuj me-tod¦ alo-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 173--174
+Underfull \hbox (badness 10000) in paragraph at lines 391--392
 \OT4/cmr/m/n/12 wy-wo-ªa-niu; po-pra-wiono
  []
 
 
-Underfull \hbox (badness 5490) in paragraph at lines 175--175
+Underfull \hbox (badness 5490) in paragraph at lines 393--393
 []|\OT4/cmr/m/n/12 Tomasz Je-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 175--175
+Underfull \hbox (badness 10000) in paragraph at lines 393--393
 []|\OT4/cmr/m/it/12 ÿNapisz de-fi-ni-cje me-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 175--175
+Underfull \hbox (badness 10000) in paragraph at lines 393--393
 \OT4/cmr/m/it/12 tod do-wroc(), prze-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 175--175
+Underfull \hbox (badness 10000) in paragraph at lines 393--393
 \OT4/cmr/m/it/12 katna(), pod[]przekatna(),
  []
 
 
-Underfull \hbox (badness 2057) in paragraph at lines 175--176
+Underfull \hbox (badness 2057) in paragraph at lines 393--394
 []|\OT4/cmr/m/n/12 Wygenerowano po-prawne
  []
 
 
-Underfull \hbox (badness 3758) in paragraph at lines 175--176
+Underfull \hbox (badness 3758) in paragraph at lines 393--394
 \OT4/cmr/m/n/12 to-wano bez-po-±red-nio do
  []
 
 
-Underfull \hbox (badness 5490) in paragraph at lines 177--177
+Underfull \hbox (badness 5490) in paragraph at lines 395--395
 []|\OT4/cmr/m/n/12 Tomasz Je-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 177--177
+Underfull \hbox (badness 10000) in paragraph at lines 395--395
 []|\OT4/cmr/m/it/12 ÿZaimplementuj me-tod¦ lo-
  []
 
 
-Underfull \hbox (badness 6658) in paragraph at lines 177--178
+Underfull \hbox (badness 6658) in paragraph at lines 395--396
 \OT4/cmr/m/n/12 po-wo-do-waªo po-wtó-rze-nia
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 177--178
+Underfull \hbox (badness 10000) in paragraph at lines 395--396
 \OT4/cmr/m/n/12 in-dek-sów i ta-so-wa-niem
  []
 
 
-Underfull \hbox (badness 5490) in paragraph at lines 179--179
+Underfull \hbox (badness 5490) in paragraph at lines 397--397
 []|\OT4/cmr/m/n/12 Tomasz Je-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 179--179
+Underfull \hbox (badness 10000) in paragraph at lines 397--397
 []|\OT4/cmr/m/it/12 ÿNapisz me-tod¦ dia-go-
  []
 
 
-Underfull \hbox (badness 1448) in paragraph at lines 179--180
+Underfull \hbox (badness 1448) in paragraph at lines 397--398
 []|\OT4/cmr/m/n/12 AI wy-ge-ne-ro-waªo bª¦dny
  []
 
 
-Underfull \hbox (badness 6625) in paragraph at lines 181--182
+Underfull \hbox (badness 6625) in paragraph at lines 399--400
 \OT4/cmr/m/n/12 lo-kal-nego obiektu (\OT4/cmr/m/it/12 dan-
  []
 
 
-Underfull \hbox (badness 1776) in paragraph at lines 181--182
+Underfull \hbox (badness 1776) in paragraph at lines 399--400
 \OT4/cmr/m/it/12 gling re-fe-rence\OT4/cmr/m/n/12 ); za-sto-so-
  []
 
 
-Underfull \hbox (badness 1496) in paragraph at lines 183--183
+Underfull \hbox (badness 1496) in paragraph at lines 401--401
 []|\OT4/cmr/m/it/12 ÿDodaj w ope-ra-tor*(matrix&
  []
 
 
-Underfull \hbox (badness 8189) in paragraph at lines 183--183
+Underfull \hbox (badness 8189) in paragraph at lines 401--401
 \OT4/cmr/m/it/12 m) za-bez-pie-cze-nie rzu-ca-j¡ce
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
+Underfull \hbox (badness 10000) in paragraph at lines 401--402
 []|\OT4/cmr/m/n/12 Wygenerowano wa-ru-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
+Underfull \hbox (badness 10000) in paragraph at lines 401--402
 \OT4/cmr/m/n/12 nek \OT4/cmtt/m/n/12 this->n != m.n
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
+Underfull \hbox (badness 10000) in paragraph at lines 401--402
 \OT4/cmr/m/n/12 oraz rzu-ce-nie wy-j¡tku;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
+Underfull \hbox (badness 10000) in paragraph at lines 401--402
 \OT4/cmr/m/n/12 prze-te-sto-wano blo-kiem
  []
 
 
-Underfull \hbox (badness 2486) in paragraph at lines 185--185
+Underfull \hbox (badness 2486) in paragraph at lines 403--403
 []|\OT4/cmr/m/it/12 ÿNapisz ope-ra-tory post-in-kre-
  []
 
 
-Underfull \hbox (badness 2057) in paragraph at lines 185--186
+Underfull \hbox (badness 2057) in paragraph at lines 403--404
 []|\OT4/cmr/m/n/12 Wygenerowano po-prawne
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 185--186
+Underfull \hbox (badness 10000) in paragraph at lines 403--404
 \OT4/cmr/m/n/12 ite-ra-cje po ta-blicy
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 185--186
+Underfull \hbox (badness 10000) in paragraph at lines 403--404
 \OT4/cmtt/m/n/12 dane \OT4/cmr/m/n/12 oraz rzu-to-wa-nie
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 187--187
+Underfull \hbox (badness 10000) in paragraph at lines 405--405
 []|\OT4/cmr/m/it/12 ÿWyja±nij bª¡d kom-pi-la-tora
  []
 
 
-Underfull \hbox (badness 1024) in paragraph at lines 187--187
+Underfull \hbox (badness 1024) in paragraph at lines 405--405
 \OT4/cmr/m/it/12 sy-gna-tury ope-ra-to-rów ==, >
  []
 
 
-Underfull \hbox (badness 5490) in paragraph at lines 189--189
+Underfull \hbox (badness 5490) in paragraph at lines 407--407
 []|\OT4/cmr/m/n/12 Tomasz Je-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 189--190
+Underfull \hbox (badness 10000) in paragraph at lines 407--408
 \OT4/cmr/m/n/12 ko-men-ta-rze; wy-eks-por-to-
  []
 
 
-Underfull \hbox (badness 1552) in paragraph at lines 189--190
+Underfull \hbox (badness 1552) in paragraph at lines 407--408
 \OT4/cmr/m/n/12 wano przez Do-xy-gen do
  []
 
 
-Underfull \hbox (badness 1320) in paragraph at lines 191--191
+Underfull \hbox (badness 1320) in paragraph at lines 409--409
 []|\OT4/cmr/m/it/12 ÿNapisz w main.cpp funk-cj¦
  []
 
 
-Underfull \hbox (badness 3229) in paragraph at lines 191--192
+Underfull \hbox (badness 3229) in paragraph at lines 409--410
 []|\OT4/cmr/m/n/12 Zaakceptowano i roz-sze-
  []
 
@@ -2249,7 +2148,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[35 <./png/git_commits.png>]
+[25 <./png/konsola_wynik.png>]
 ignored error: Infinite glue shrinkage found in box being split
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2258,7 +2157,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[36]) (tex/rozdzial5.tex
+[26]) (tex/rozdzial5.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48892pt, for example:
@@ -2266,15 +2165,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[37]
+[27]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48892pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48892pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
+
+[28 <./png/doxygen_pdf.png>]
 
 LaTeX Font Warning: Font shape `OT4/cmtt/bx/n' in size <10> not available
 (Font)              Font shape `OT4/cmtt/m/n' tried instead on input line 23.
-
-
-Overfull \hbox (172.41785pt too wide) in paragraph at lines 36--37
- [][] 
- []
 
 )
 
@@ -2284,7 +2186,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[38]
+[29 <./png/git_commits.png>]
 Overfull \hbox (1.13617pt too wide) in paragraph at lines 64--64
 []\OT4/cmr/m/it/12 Oficjalna strona i do-ku-men-ta-cja ge-ne-ra-tora do-ku-men-
 ta-cji Do-xy-gen\OT4/cmr/m/n/12 . \OT4/cmr/m/sc/12 url\OT4/cmr/m/n/12 : [][]$\O
@@ -2298,7 +2200,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[39{C:/Users/Tomsztyl/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/pl/plsc.enc
+[30{C:/Users/Tomsztyl/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/pl/plsc.enc
 }] (dokument.lof
 Overfull \hbox (6.20097pt too wide) in paragraph at lines 3--3
  \OT4/cmr/m/n/12 mi¦ci dy-na-micz-nej oraz idea dzia-ªa-nia me-tod \OT4/cmtt/m/
@@ -2317,7 +2219,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[40
+[31
 
 ] (dokument.lot)
 \tf@lot=\write9
@@ -2331,11 +2233,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[41] (dokument.lol
-Overfull \hbox (6.7003pt too wide) in paragraph at lines 1--1
- [][] [][][]\OT4/cmr/m/n/12 Deklaracja klasy \OT4/cmtt/m/n/12 matrix \OT4/cmr/m
-/n/12 wraz z do-ku-men-ta-cj¡ Do-xy-gen w pliku \OT4/cmtt/m/n/12 matrix.h[][] [
-][]  
+[32] (dokument.lol
+Overfull \hbox (5.95169pt too wide) in paragraph at lines 1--1
+ [][] [][][]\OT4/cmr/m/n/12 Deklaracja pól pry-wat-nych oraz in-ter-fejsu klasy
+ \OT4/cmtt/m/n/12 matrix \OT4/cmr/m/n/12 w pliku \OT4/cmtt/m/n/12 matrix.h[][] 
+[][]  
+ []
+
+
+Overfull \hbox (30.02448pt too wide) in paragraph at lines 3--3
+ [][] [][][]\OT4/cmr/m/n/12 Implementacja trans-po-zy-cji \OT4/cmtt/m/n/12 dowr
+oc()\OT4/cmr/m/n/12 , bez-ko-li-zyj-nego lo-so-wa-nia \OT4/cmtt/m/n/12 losuj(in
+t 
  []
 
 )
@@ -2350,7 +2259,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-10.48892pt}.
 
-[42]
+[33]
 
 Package todo Warning: Nothing \todo! I'm ignoring the \todos command on input l
 ine 87.
@@ -2371,7 +2280,7 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
 Package rerunfilecheck Info: File `dokument.out' has not changed.
-(rerunfilecheck)             Checksum: 8CDEBFE36ABFDBD3B92FCE61761EF5D8;7132.
+(rerunfilecheck)             Checksum: 48C37D5BAFDBF7546F499EEE849BFDC9;9516.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                dokument
@@ -2382,13 +2291,13 @@ Package logreq Info: Writing requests to 'dokument.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 38299 strings out of 467871
- 729134 string characters out of 5416923
- 1892004 words of memory out of 5000000
- 65829 multiletter control sequences out of 15000+600000
+ 38199 strings out of 467871
+ 727235 string characters out of 5416923
+ 1863329 words of memory out of 5000000
+ 66151 multiletter control sequences out of 15000+600000
  651187 words of font info for 110 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 89i,14n,97p,839b,2171s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,14n,97p,839b,2155s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Tomsztyl\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\t
 crm1200.pk><C:/Users/Tomsztyl/AppData/Local/Programs/MiKTeX/fonts/type1/public/
 amsfonts/cm/cmmi10.pfb><C:/Users/Tomsztyl/AppData/Local/Programs/MiKTeX/fonts/t
@@ -2422,9 +2331,9 @@ pfb><C:/Users/Tomsztyl/AppData/Local/Programs/MiKTeX/fonts/type1/public/pl/plti
 tt10.pfb><C:/Users/Tomsztyl/AppData/Local/Programs/MiKTeX/fonts/type1/public/pl
 /pltt12.pfb><C:/Users/Tomsztyl/AppData/Local/Programs/MiKTeX/fonts/type1/public
 /pl/pltt8.pfb>
-Output written on dokument.pdf (42 pages, 709105 bytes).
+Output written on dokument.pdf (33 pages, 651390 bytes).
 PDF statistics:
- 1357 PDF objects out of 1440 (max. 8388607)
- 709 named destinations out of 1000 (max. 500000)
- 350 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 856 PDF objects out of 1000 (max. 8388607)
+ 291 named destinations out of 1000 (max. 500000)
+ 395 words of extra memory for PDF output out of 10000 (max. 10000000)
 

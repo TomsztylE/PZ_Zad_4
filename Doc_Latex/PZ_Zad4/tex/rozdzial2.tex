@@ -14,45 +14,47 @@ Schemat odwzorowania macierzy logicznej $4 \times 4$ na ciągły blok pamięci j
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}
-        \node[font=\small\bfseries] at (1.7, 3.3) {Widok logiczny 2D ($n=4$)};
+        \node[font=\small\bfseries] at (1.7, 3.35) {Widok logiczny 2D ($n=4$)};
         \foreach \r in {0,1,2,3} {
             \foreach \c in {0,1,2,3} {
                 \ifnum\r=\c
-                    \node[draw, fill=green!18, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.5 - \r*0.85) {$a_{\r,\c}$};
+                    \node[draw, fill=green!18, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.55 - \r*0.85) {$a_{\r,\c}$};
                 \else
                     \pgfmathtruncatemacro{\diff}{\c - \r}
                     \ifnum\diff=1
-                        \node[draw, fill=orange!18, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.5 - \r*0.85) {$a_{\r,\c}$};
+                        \node[draw, fill=orange!18, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.55 - \r*0.85) {$a_{\r,\c}$};
                     \else
-                        \node[draw, fill=blue!5, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.5 - \r*0.85) {$a_{\r,\c}$};
+                        \node[draw, fill=blue!5, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.55 - \r*0.85) {$a_{\r,\c}$};
                     \fi
                 \fi
             }
         }
 
-        \node[font=\scriptsize, anchor=west] at (4.1, 2.2) {\colorbox{green!18}{\strut} Przekątna główna ($k=0$)};
-        \node[font=\scriptsize, anchor=west] at (4.1, 1.5) {\colorbox{orange!18}{\strut} Przesunięta przekątna ($k=+1$)};
-        \node[font=\scriptsize, anchor=west] at (4.1, 0.8) {\texttt{idx = x * n + y}};
+        \node[font=\scriptsize, anchor=west] at (4.0, 2.2) {\colorbox{green!18}{\strut} Przekątna główna ($k=0$)};
+        \node[font=\scriptsize, anchor=west] at (4.0, 1.45) {\colorbox{orange!18}{\strut} Przesunięta przekątna ($k=+1$)};
+        \node[font=\scriptsize, anchor=west] at (4.0, 0.7) {Odwzorowanie wierszowe: \texttt{idx = x * n + y}};
 
-        \node[font=\small\bfseries] at (5.5, -1.0) {Ciągły blok pamięci 1D (\texttt{std::unique\_ptr<int[]> dane})};
+        \draw[-{Stealth[length=2.5mm]}, thick, gray!70] (1.7, -0.5) -- node[right, font=\scriptsize, text=black] {spłaszczenie do bloku 1D} (1.7, -1.25);
+
+        \node[font=\small\bfseries] at (5.1, -1.55) {Ciągły blok pamięci 1D (\texttt{std::unique\_ptr<int[]> dane})};
         \foreach \i in {0,...,11} {
             \pgfmathtruncatemacro{\r}{\i / 4}
             \pgfmathtruncatemacro{\c}{mod(\i, 4)}
             \ifnum\r=\c
-                \node[draw, fill=green!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -1.8) {$a_{\r,\c}$};
+                \node[draw, fill=green!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -2.35) {$a_{\r,\c}$};
             \else
                 \pgfmathtruncatemacro{\diff}{\c - \r}
                 \ifnum\diff=1
-                    \node[draw, fill=orange!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -1.8) {$a_{\r,\c}$};
+                    \node[draw, fill=orange!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -2.35) {$a_{\r,\c}$};
                 \else
-                    \node[draw, fill=blue!5, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -1.8) {$a_{\r,\c}$};
+                    \node[draw, fill=blue!5, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -2.35) {$a_{\r,\c}$};
                 \fi
             \fi
-            \node[font=\tiny] at (\i*0.72 + 0.5, -2.35) {[\i]};
+            \node[font=\tiny] at (\i*0.72 + 0.5, -2.9) {[\i]};
         }
-        \node[draw, fill=gray!10, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (12*0.72 + 0.5, -1.8) {$\cdots$};
-        \node[draw, fill=green!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (13*0.72 + 0.5, -1.8) {$a_{3,3}$};
-        \node[font=\tiny] at (13*0.72 + 0.5, -2.35) {[15]};
+        \node[draw, fill=gray!10, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (12*0.72 + 0.5, -2.35) {$\cdots$};
+        \node[draw, fill=green!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (13*0.72 + 0.5, -2.35) {$a_{3,3}$};
+        \node[font=\tiny] at (13*0.72 + 0.5, -2.9) {[15]};
     \end{tikzpicture}
     \caption{Odwzorowanie macierzy kwadratowej w jednowymiarowym bloku pamięci dynamicznej oraz idea działania metod \texttt{diagonalna} i \texttt{diagonalna\_k}}
     \label{fig:pamiec_1d}

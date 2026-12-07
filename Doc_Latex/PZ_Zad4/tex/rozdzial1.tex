@@ -31,19 +31,19 @@ Powiązania pomiędzy poszczególnymi narzędziami wykorzystanymi w trakcie real
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}
-        \node[draw, rounded corners, fill=red!8, minimum width=4.2cm, minimum height=1.3cm, align=center] (vs) at (0, 3.2) {\textbf{Visual Studio IDE}\\Edycja i kompilacja C++};
-        \node[draw, rounded corners, fill=purple!8, minimum width=4.2cm, minimum height=1.3cm, align=center] (copilot) at (7.5, 3.2) {\textbf{GitHub Copilot}\\Generowanie kodu i prompty};
-        \node[draw, ellipse, fill=yellow!15, minimum width=4.8cm, minimum height=1.5cm, align=center] (code) at (3.75, 1.4) {\textbf{Kod źródłowy C++}\\\texttt{matrix.h / matrix.cpp / main.cpp}};
-        \node[draw, rounded corners, fill=green!8, minimum width=4.2cm, minimum height=1.3cm, align=center] (git) at (0, -0.5) {\textbf{Git \& GitHub}\\Praca dwuosobowa i commity};
-        \node[draw, rounded corners, fill=blue!8, minimum width=4.2cm, minimum height=1.3cm, align=center] (dox) at (7.5, -0.5) {\textbf{Doxygen + Overleaf}\\Dokumentacja kodu w PDF};
-        \node[draw, rounded corners, fill=cyan!10, minimum width=4.8cm, minimum height=1.3cm, align=center] (latex) at (3.75, -2.3) {\textbf{TeXstudio / \LaTeX}\\Sprawozdanie końcowe PDF};
+        \node[draw, rounded corners, fill=red!8, minimum width=4.4cm, minimum height=1.2cm, align=center] (vs) at (0, 3.2) {\textbf{Visual Studio IDE}\\Edycja i kompilacja C++};
+        \node[draw, rounded corners, fill=purple!8, minimum width=4.4cm, minimum height=1.2cm, align=center] (copilot) at (8.2, 3.2) {\textbf{GitHub Copilot}\\Generowanie kodu i prompty};
+        \node[draw, ellipse, fill=yellow!15, minimum width=5.0cm, minimum height=1.4cm, align=center] (code) at (4.1, 1.4) {\textbf{Kod źródłowy C++}\\\texttt{matrix.h / matrix.cpp / main.cpp}};
+        \node[draw, rounded corners, fill=green!8, minimum width=4.4cm, minimum height=1.2cm, align=center] (git) at (0, -0.4) {\textbf{Git \& GitHub}\\Praca dwuosobowa i commity};
+        \node[draw, rounded corners, fill=blue!8, minimum width=4.4cm, minimum height=1.2cm, align=center] (dox) at (8.2, -0.4) {\textbf{Doxygen + Overleaf}\\Dokumentacja kodu w PDF};
+        \node[draw, rounded corners, fill=cyan!10, minimum width=5.2cm, minimum height=1.2cm, align=center] (latex) at (4.1, -2.2) {\textbf{TeXstudio / \LaTeX}\\Sprawozdanie końcowe PDF};
 
-        \draw[->, thick] (vs) -- node[left, font=\scriptsize] {budowanie} (code);
-        \draw[->, thick] (copilot) -- node[right, font=\scriptsize] {wsparcie AI} (code);
-        \draw[->, thick] (code) -- node[left, font=\scriptsize] {push / pull} (git);
-        \draw[->, thick] (code) -- node[right, font=\scriptsize] {eksport \texttt{latex/}} (dox);
-        \draw[->, thick] (git) -- node[below left, font=\scriptsize] {historia zmian} (latex);
-        \draw[->, thick] (dox) -- node[below right, font=\scriptsize] {zrzuty / PDF} (latex);
+        \draw[-{Stealth[length=2.5mm]}, thick] (vs.south) -- node[left=2pt, font=\scriptsize] {budowanie} (code.north west);
+        \draw[-{Stealth[length=2.5mm]}, thick] (copilot.south) -- node[right=2pt, font=\scriptsize] {wsparcie AI} (code.north east);
+        \draw[-{Stealth[length=2.5mm]}, thick] (code.south west) -- node[left=2pt, font=\scriptsize] {push / pull} (git.north);
+        \draw[-{Stealth[length=2.5mm]}, thick] (code.south east) -- node[right=2pt, font=\scriptsize] {eksport \texttt{latex/}} (dox.north);
+        \draw[-{Stealth[length=2.5mm]}, thick] (git.south) -- node[left=2pt, font=\scriptsize] {historia zmian} (latex.north west);
+        \draw[-{Stealth[length=2.5mm]}, thick] (dox.south) -- node[right=2pt, font=\scriptsize] {zrzuty / PDF} (latex.north east);
     \end{tikzpicture}
     \caption{Ekosystem narzędzi programistycznych oraz przepływ artefaktów w projekcie P4}
     \label{fig:ekosystem}

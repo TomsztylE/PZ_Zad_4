@@ -13,26 +13,26 @@ Podsumowanie czterech głównych filarów inżynierskich zrealizowanych w ramach
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}
-        \node[draw, fill=gray!15, minimum width=14.0cm, minimum height=0.85cm, align=center, font=\small\bfseries] (top) at (0, 2.3) {NIEZAWODNE I BEZPIECZNE PAMIĘCIOWO OPROGRAMOWANIE W C++};
+        \node[draw, fill=gray!15, text width=13.8cm, minimum height=0.8cm, align=center, font=\small\bfseries, inner sep=4pt] (top) {NIEZAWODNE I BEZPIECZNE PAMIĘCIOWO OPROGRAMOWANIE W C++};
 
-        \node[draw, rounded corners, fill=blue!7, minimum width=3.2cm, minimum height=2.7cm, text width=2.9cm, align=center, font=\footnotesize] (p1) at (-5.4, 0.2) {
+        \node[draw, rounded corners, fill=blue!7, text width=2.85cm, minimum height=3.3cm, align=center, font=\footnotesize, inner sep=4pt, below=0.35cm of top.south west, anchor=north west] (p1) {
             \textbf{Zarządzanie pamięcią}\\[0.2cm]
-            Inteligentny wskaźnik \texttt{std::unique\_ptr} oraz optymalizacja w \texttt{alokuj(n)}
+            Inteligentny wskaźnik \texttt{std::unique\_ptr} i optymalizacja w \texttt{alokuj(n)}
         };
-        \node[draw, rounded corners, fill=green!7, minimum width=3.2cm, minimum height=2.7cm, text width=2.9cm, align=center, font=\footnotesize] (p2) at (-1.8, 0.2) {
+        \node[draw, rounded corners, fill=green!7, text width=2.85cm, minimum height=3.3cm, align=center, font=\footnotesize, inner sep=4pt, right=0.45cm of p1] (p2) {
             \textbf{Klasa \texttt{matrix}}\\[0.2cm]
             Komplet metod, operatory, testy $n=30$ i kontrola wymiarów
         };
-        \node[draw, rounded corners, fill=orange!8, minimum width=3.2cm, minimum height=2.7cm, text width=2.9cm, align=center, font=\footnotesize] (p3) at (1.8, 0.2) {
+        \node[draw, rounded corners, fill=orange!8, text width=2.85cm, minimum height=3.3cm, align=center, font=\footnotesize, inner sep=4pt, right=0.45cm of p2] (p3) {
             \textbf{GitHub Copilot}\\[0.2cm]
             Wsparcie AI, analiza błędów modelu oraz rejestr promptów
         };
-        \node[draw, rounded corners, fill=purple!7, minimum width=3.2cm, minimum height=2.7cm, text width=2.9cm, align=center, font=\footnotesize] (p4) at (5.4, 0.2) {
+        \node[draw, rounded corners, fill=purple!7, text width=2.85cm, minimum height=3.3cm, align=center, font=\footnotesize, inner sep=4pt, right=0.45cm of p3] (p4) {
             \textbf{Praca zespołowa}\\[0.2cm]
-            Wspólne repozytorium GitHub, Doxygen PDF (Overleaf) i \LaTeX
+            Repozytorium GitHub, Doxygen PDF (Overleaf) i \LaTeX
         };
 
-        \node[draw, fill=gray!15, minimum width=14.0cm, minimum height=0.85cm, align=center, font=\small\bfseries] (bottom) at (0, -1.9) {STANDARDY INŻYNIERII OPROGRAMOWANIA (RAII, KONTROLA WERSJI, DOKUMENTACJA)};
+        \node[draw, fill=gray!15, text width=13.8cm, minimum height=0.8cm, align=center, font=\small\bfseries, inner sep=4pt, below=0.35cm of p1.south west, anchor=north west] (bottom) {STANDARDY INŻYNIERII OPROGRAMOWANIA (RAII, GIT, DOKUMENTACJA)};
     \end{tikzpicture}
     \caption{Cztery filary inżynierskie zrealizowanego projektu klasy \texttt{matrix}}
     \label{fig:filary_projektu}

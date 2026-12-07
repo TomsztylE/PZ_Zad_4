@@ -4,30 +4,244 @@
 
 Implementacja projektu została podzielona na trzy pliki źródłowe i nagłówkowe, udokumentowane komentarzami zgodnymi ze składnią generatora Doxygen:
 \begin{itemize}
-    \item \texttt{matrix.h} — plik nagłówkowy z deklaracją klasy \texttt{matrix}.
-    \item \texttt{matrix.cpp} — plik źródłowy z definicjami metod i operatorów.
-    \item \texttt{main.cpp} — główny plik uruchomieniowy wczytujący dane z pliku i testujący wszystkie metody.
+    \item \texttt{matrix.h} — plik nagłówkowy z deklaracją klasy \texttt{matrix}, pól prywatnych oraz interfejsu metod i operatorów.
+    \item \texttt{matrix.cpp} — plik źródłowy z definicjami konstruktorów, algorytmów macierzowych oraz przeładowanych operatorów.
+    \item \texttt{main.cpp} — główny plik uruchomieniowy obsługujący plik wejściowy \texttt{dane.txt} oraz uruchamiający scenariusze testowe.
 \end{itemize}
 
-\subsection{Prezentacja listingów źródłowych}
+\subsection{Szczegółowa analiza i omówienie fragmentów kodu źródłowego}
 
-Listing \ref{lst:matrix_h} przedstawia deklarację klasy \texttt{matrix} w pliku nagłówkowym \texttt{matrix.h}.
+W celu przejrzystego przedstawienia działania programu kod źródłowy podzielono na pięć kluczowych modułów funkcjonalnych, obejmujących strukturę klasy, zarządzanie pamięcią dynamiczną, przekształcenia macierzy, przeładowane operatory oraz obsługę plików i testów.
 
-\IfFileExists{kod/matrix.h}{
-    \lstinputlisting[caption={Deklaracja klasy \texttt{matrix} wraz z dokumentacją Doxygen w pliku \texttt{matrix.h}}, label={lst:matrix_h}]{kod/matrix.h}
-}{\textit{Brak pliku \texttt{kod/matrix.h} w katalogu projektu.}}
+\subsubsection{Deklaracja klasy i hermetyzacja danych (\texttt{matrix.h})}
 
-Na listingu \ref{lst:matrix_cpp} zamieszczono pełną implementację metod i operatorów klasy \texttt{matrix} w pliku \texttt{matrix.cpp}.
+Listing \ref{lst:matrix_h_decl} przedstawia strukturę klasy \texttt{matrix} w pliku nagłówkowym. W sekcji prywatnej ukryto logiczny wymiar macierzy (\texttt{n}), fizyczną pojemność zaalokowanego bloku (\texttt{pojemnosc}) oraz inteligentny wskaźnik \texttt{std::unique\_ptr<int[]> dane}, który odpowiada za automatyczne zwalnianie pamięci zgodnie z idiomem RAII. Większość metod publicznych zwraca referencję \texttt{matrix\&}, co umożliwia łańcuchowe wywoływanie operacji (np. \texttt{A.alokuj(4).szachownica().dowroc()}).
 
-\IfFileExists{kod/matrix.cpp}{
-    \lstinputlisting[caption={Implementacja klasy \texttt{matrix} w pliku \texttt{matrix.cpp}}, label={lst:matrix_cpp}]{kod/matrix.cpp}
-}{\textit{Brak pliku \texttt{kod/matrix.cpp} w katalogu projektu.}}
+\begin{lstlisting}[language=C++, caption={Deklaracja pól prywatnych oraz interfejsu klasy \texttt{matrix} w pliku \texttt{matrix.h}}, label={lst:matrix_h_decl}]
+#pragma once
+#include <iostream>
+#include <memory>
+#include <stdexcept>
 
-Listing \ref{lst:main_cpp} zawiera program główny w pliku \texttt{main.cpp}, który obsługuje plik wejściowy \texttt{dane.txt} oraz uruchamia testy wszystkich metod dla macierzy małych oraz macierzy o wymiarze $n = 30$.
+class matrix {
+private:
+    int n;                          // Aktualny wymiar macierzy (n x n)
+    int pojemnosc;                  // Fizyczna pojemnosc zaalokowanej tablicy
+    std::unique_ptr<int[]> dane;    // Inteligentny wskaznik na ciagly blok 1D
 
-\IfFileExists{kod/main.cpp}{
-    \lstinputlisting[caption={Plik główny \texttt{main.cpp} testujący funkcjonalność klasy \texttt{matrix} oraz zabezpieczenie mnożenia}, label={lst:main_cpp}]{kod/main.cpp}
-}{\textit{Brak pliku \texttt{kod/main.cpp} w katalogu projektu.}}
+public:
+    matrix();
+    matrix(int n);
+    matrix(int n, int* t);
+    matrix(const matrix& m);
+    matrix& operator=(const matrix& m);
+    ~matrix() = default;
+
+    matrix& alokuj(int n);
+    matrix& wstaw(int x, int y, int wartosc);
+    int pokaz(int x, int y) const;
+    matrix& dowroc();
+    matrix& losuj();
+    matrix& losuj(int x);
+    matrix& diagonalna(int* t);
+    matrix& diagonalna_k(int k, int* t);
+    matrix& kolumna(int x, int* t);
+    matrix& wiersz(int y, int* t);
+    matrix& przekatna();
+    matrix& pod_przekatna();
+    matrix& nad_przekatna();
+    matrix& szachownica();
+
+    matrix& operator+(matrix& m);
+    matrix& operator*(matrix& m);
+    matrix& operator+(int a);
+    matrix& operator*(int a);
+    matrix& operator-(int a);
+    matrix& operator++(int);
+    matrix& operator--(int);
+    matrix& operator+=(int a);
+    matrix& operator-=(int a);
+    matrix& operator*=(int a);
+    matrix& operator()(double d);
+
+    bool operator==(const matrix& m) const;
+    bool operator>(const matrix& m) const;
+    bool operator<(const matrix& m) const;
+
+    friend matrix operator+(int a, matrix& m);
+    friend matrix operator*(int a, matrix& m);
+    friend matrix operator-(int a, matrix& m);
+    friend std::ostream& operator<<(std::ostream& o, const matrix& m);
+};
+\end{lstlisting}
+
+\subsubsection{Zarządzanie pamięcią: konstruktory, głęboka kopia i \texttt{alokuj(int n)} (\texttt{matrix.cpp})}
+
+Na listingu \ref{lst:matrix_mem} zaprezentowano mechanizm alokacji oraz kopiowania zasobów. W metodzie \texttt{alokuj(int nowy\_n)} sprawdzany jest warunek \texttt{!dane || pojemnosc < wymagana}: nowa pamięć na stercie jest przydzielana tylko wtedy, gdy bufor nie istnieje lub jest za mały. Jeśli zaalokowany blok jest wystarczająco duży, program nie wywołuje kosztownej realokacji, lecz zeruje wymagany obszar roboczy i aktualizuje wymiar \texttt{n}. Konstruktor kopiujący realizuje głęboką kopię (\textit{deep copy}), ponieważ wskaźnik \texttt{std::unique\_ptr} zabrania współdzielenia własności.
+
+\begin{lstlisting}[language=C++, caption={Implementacja konstruktora domyślnego, kopiującego oraz metody \texttt{alokuj(int n)}}, label={lst:matrix_mem}]
+matrix::matrix() : n(0), pojemnosc(0), dane(nullptr) {}
+
+matrix::matrix(int n) : n(0), pojemnosc(0), dane(nullptr) {
+    alokuj(n);
+}
+
+matrix::matrix(const matrix& m) : n(0), pojemnosc(0), dane(nullptr) {
+    if (m.n > 0) {
+        alokuj(m.n);
+        for (int i = 0; i < n * n; ++i) {
+            dane[i] = m.dane[i];
+        }
+    }
+}
+
+matrix& matrix::alokuj(int nowy_n) {
+    if (nowy_n <= 0) return *this;
+    int wymagana = nowy_n * nowy_n;
+
+    // Realokacja tylko wtedy, gdy brak pamieci lub jest jej za malo
+    if (!dane || pojemnosc < wymagana) {
+        dane.reset(new int[wymagana]());
+        pojemnosc = wymagana;
+    } else {
+        for (int i = 0; i < wymagana; ++i) {
+            dane[i] = 0;
+        }
+    }
+    n = nowy_n;
+    return *this;
+}
+\end{lstlisting}
+
+\subsubsection{Operacje strukturalne i wypełnianie macierzy (\texttt{matrix.cpp})}
+
+Listing \ref{lst:matrix_ops_struct} ilustruje kluczowe metody modyfikujące zawartość macierzy w jednowymiarowej tablicy:
+\begin{itemize}
+    \item \textbf{\texttt{dowroc()}:} wykonuje transpozycję macierzy w miejscu, iterując wyłącznie po elementach powyżej przekątnej głównej (\texttt{j = i + 1}) i zamieniając wartości symetryczne funkcją \texttt{std::swap}.
+    \item \textbf{\texttt{losuj(int x)}:} tworzy wektor wszystkich dostępnych indeksów $0 \dots n^2 - 1$, tasuje go algorytmem \texttt{std::shuffle} z generatorem \texttt{std::mt19937}, a następnie wpisuje cyfry $0\text{--}9$ w pierwszych $x$ polach — gwarantuje to brak kolizji (nadpisywania tych samych komórek).
+    \item \textbf{\texttt{diagonalna\_k(int k, int* t)}:} zeruje całą macierz, a następnie w zależności od znaku parametru \texttt{k} wpisuje elementy tablicy \texttt{t} na główną przekątną ($k = 0$), powyżej niej ($k > 0$) lub poniżej niej ($k < 0$).
+\end{itemize}
+
+\begin{lstlisting}[language=C++, caption={Implementacja transpozycji \texttt{dowroc()}, bezkolizyjnego losowania \texttt{losuj(int x)} oraz \texttt{diagonalna\_k}}, label={lst:matrix_ops_struct}]
+matrix& matrix::dowroc() {
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            std::swap(dane[i * n + j], dane[j * n + i]);
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::losuj(int x) {
+    if (n <= 0 || x <= 0) return *this;
+    int max_pol = n * n;
+    if (x > max_pol) x = max_pol;
+
+    std::vector<int> indeksy(max_pol);
+    std::iota(indeksy.begin(), indeksy.end(), 0);
+    std::mt19937 gen(std::random_device{}());
+    std::shuffle(indeksy.begin(), indeksy.end(), gen);
+
+    for (int i = 0; i < x; ++i) {
+        dane[indeksy[i]] = gen() % 10;
+    }
+    return *this;
+}
+
+matrix& matrix::diagonalna_k(int k, int* t) {
+    for (int i = 0; i < n * n; ++i) dane[i] = 0;
+
+    if (k == 0) {
+        for (int i = 0; i < n; ++i) dane[i * n + i] = t[i];
+    } else if (k > 0) {
+        for (int i = 0; i + k < n; ++i) dane[i * n + (i + k)] = t[i];
+    } else {
+        int przesuniecie = -k;
+        for (int i = 0; i + przesuniecie < n; ++i)
+            dane[(i + przesuniecie) * n + i] = t[i];
+    }
+    return *this;
+}
+\end{lstlisting}
+
+\subsubsection{Przeładowane operatory, bufor cykliczny i kontrola wymiarów (\texttt{matrix.cpp})}
+
+Na listingu \ref{lst:matrix_operators} pokazano realizację wybranych operatorów. Ze względu na wymóg specyfikacji, aby operator mnożenia macierzy zwracał referencję (\texttt{matrix\& operator*(matrix\& m)}), zastosowano 4-elementowy statyczny bufor cykliczny (\texttt{static matrix bufor[4]}), który przechowuje wyniki pośrednie i zapobiega zwróceniu referencji do zniszczonej zmiennej lokalnej. Na początku operatora mnożenia umieszczono walidację wymiarów (\texttt{this->n != m.n}), rzucającą wyjątek \texttt{std::invalid\_argument}. Pokazano również operator funkcyjny \texttt{operator()(double d)}, który wyodrębnia część całkowitą liczby zmiennoprzecinkowej (\texttt{static\_cast<int>(d)}) i dodaje ją do każdego elementu macierzy.
+
+\begin{lstlisting}[language=C++, caption={Implementacja operatora mnożenia z kontrolą wymiarów i buforem cyklicznym oraz operatorów \texttt{+=} i \texttt{()(double)}}, label={lst:matrix_operators}]
+matrix& matrix::operator*(matrix& m) {
+    if (this->n != m.n) {
+        throw std::invalid_argument(
+            "Blad: Nie mozna pomnozyc macierzy o roznych wymiarach!");
+    }
+
+    static matrix bufor[4];
+    static int idx = 0;
+    idx = (idx + 1) % 4;
+    bufor[idx].alokuj(n);
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            int suma = 0;
+            for (int k = 0; k < n; ++k) {
+                suma += pokaz(i, k) * m.pokaz(k, j);
+            }
+            bufor[idx].wstaw(i, j, suma);
+        }
+    }
+    return bufor[idx];
+}
+
+matrix& matrix::operator+=(int a) {
+    for (int i = 0; i < n * n; ++i) dane[i] += a;
+    return *this;
+}
+
+matrix& matrix::operator()(double d) {
+    int calkowita = static_cast<int>(d);
+    for (int i = 0; i < n * n; ++i) dane[i] += calkowita;
+    return *this;
+}
+\end{lstlisting}
+
+\subsubsection{Wczytywanie pliku \texttt{dane.txt} i testy weryfikacyjne (\texttt{main.cpp})}
+
+Listing \ref{lst:main_tests} przedstawia fragment funkcji \texttt{main()}, odpowiedzialny za wczytanie danych z pliku tekstowego \texttt{dane.txt} za pomocą strumienia \texttt{std::ifstream}, zasilenie dwóch macierzy o wymiarze $30 \times 30$ (łącznie $900$ elementów na macierz), wykonanie ich iloczynu oraz przetestowanie mechanizmu obronnego przed mnożeniem macierzy o niezgodnych rozmiarach ($30 \times 30$ oraz $35 \times 35$) w bloku \texttt{try-catch}.
+
+\begin{lstlisting}[language=C++, caption={Wczytywanie macierzy $30 \times 30$ z pliku \texttt{dane.txt} oraz weryfikacja wyjątku mnożenia w pliku \texttt{main.cpp}}, label={lst:main_tests}]
+std::ifstream plik("dane.txt");
+if (!plik.is_open()) {
+    std::cerr << "Nie udalo sie otworzyc pliku dane.txt!\n";
+    return 1;
+}
+
+const int N = 30;
+matrix M1(N), M2(N);
+int wartosc = 0;
+
+for (int i = 0; i < N; ++i) {
+    for (int j = 0; j < N; ++j) {
+        if (plik >> wartosc) {
+            M1.wstaw(i, j, wartosc);
+            M2.wstaw(i, j, (wartosc % 5) + 1);
+        }
+    }
+}
+plik.close();
+
+matrix M_iloczyn = M1 * M2;
+std::cout << "Mnozenie 30x30 zakonczone sukcesem.\n";
+std::cout << "Element [0][0] wyniku = " << M_iloczyn.pokaz(0, 0) << "\n";
+std::cout << "Element [29][29] wyniku = " << M_iloczyn.pokaz(29, 29) << "\n";
+
+// Test zabezpieczenia przed mnozeniem macierzy o roznych wymiarach
+try {
+    matrix M_zly_wymiar(35);
+    matrix M_blad = M1 * M_zly_wymiar;
+} catch (const std::invalid_argument& e) {
+    std::cout << "Zabezpieczenie zadzialalo poprawnie -> " << e.what() << "\n";
+}
+\end{lstlisting}
 
 \subsection{Charakterystyka narzędzia GitHub Copilot i przebieg współpracy z AI}
 
@@ -41,10 +255,10 @@ Narzędzie to wykorzystywano w dwóch komplementarnych trybach pracy:
 
 Przykładowy przebieg interakcji w oknie \textit{GitHub Copilot Chat} w środowisku Visual Studio — obejmujący wydany przez zespół prompt oraz wygenerowaną przez model odpowiedź z kodem — przedstawiono na rysunku \ref{fig:copilot_chat}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \IfFileExists{png/copilot_chat_prompt.png}{
-        \includegraphics[width=0.92\textwidth]{png/copilot_chat_prompt.png}
+        \includegraphics[width=0.92\textwidth, height=0.62\textheight, keepaspectratio]{png/copilot_chat_prompt.png}
     }{
         \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/copilot\_chat\_prompt.png]}\vspace{0.8cm}}}
     }
@@ -73,30 +287,34 @@ Mimo dużej szybkości generowania kodu, szczegółowa weryfikacja wykazała pi�
     Pierwsza sugestia AI przy każdym wywołaniu \texttt{alokuj(n)} zwalniała pamięć i alokowała nową tablicę, ignorując wymóg pozostawienia bufora bez zmian, gdy zaalokowanej pamięci jest więcej niż $n^2$. Wymagało to wprowadzenia dodatkowego pola prywatnego \texttt{pojemnosc}.
 \end{enumerate}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}
-        \node[draw, rounded corners, fill=red!8, minimum width=6.0cm, minimum height=1.2cm, align=center, font=\scriptsize] (bad) at (0, 1.5) {\textbf{Błędny kod wygenerowany przez Copilot}\\Obiekt lokalny \texttt{matrix wynik;} na stosie\\$\rightarrow$ zniszczenie przy \texttt{return wynik;} (\textit{Dangling Reference})};
-        \node[draw, rounded corners, fill=green!8, minimum width=6.4cm, minimum height=1.2cm, align=center, font=\scriptsize] (good) at (7.2, 1.5) {\textbf{Poprawka wprowadzona przez zespół}\\Statyczny bufor cykliczny \texttt{static matrix bufor[4]}\\$\rightarrow$ poprawny i bezpieczny zwrot referencji \texttt{matrix\&}};
+        \node[draw, rounded corners, fill=red!8, text width=5.6cm, minimum height=1.5cm, align=center, font=\scriptsize, inner sep=5pt] (bad) {\textbf{Błędny kod wygenerowany przez Copilot}\\Obiekt lokalny \texttt{matrix wynik;} na stosie\\$\rightarrow$ zniszczenie przy \texttt{return wynik;} (\textit{Dangling Reference})};
+        \node[draw, rounded corners, fill=green!8, text width=6.2cm, minimum height=1.5cm, align=center, font=\scriptsize, inner sep=5pt, right=1.2cm of bad] (good) {\textbf{Poprawka wprowadzona przez zespół}\\Statyczny bufor cykliczny \texttt{static matrix bufor[4]}\\$\rightarrow$ poprawny i bezpieczny zwrot referencji \texttt{matrix\&}};
 
-        \node[draw, rounded corners, fill=blue!5, minimum width=2.0cm, minimum height=0.8cm, align=center, font=\scriptsize] (b0) at (4.9, -0.3) {\texttt{bufor[0]}\\wynik \texttt{A + B}};
-        \node[draw, rounded corners, fill=blue!5, minimum width=2.1cm, minimum height=0.8cm, align=center, font=\scriptsize] (b1) at (7.2, -0.3) {\texttt{bufor[1]}\\wynik \texttt{(A+B)*C}};
-        \node[draw, rounded corners, fill=blue!5, minimum width=2.0cm, minimum height=0.8cm, align=center, font=\scriptsize] (b2) at (9.5, -0.3) {\texttt{bufor[2..3]}\\kolejne wywołania};
+        \draw[-{Stealth[length=2.5mm]}, thick] (bad.east) -- node[above, font=\tiny] {korekta} (good.west);
 
-        \draw[->, thick] (good) -- (b1);
+        \node[draw, rounded corners, fill=blue!5, text width=1.9cm, minimum height=0.95cm, align=center, font=\scriptsize, inner sep=4pt, below=0.85cm of good] (b1) {\texttt{bufor[1]}\\wynik \texttt{(A+B)*C}};
+        \node[draw, rounded corners, fill=blue!5, text width=1.85cm, minimum height=0.95cm, align=center, font=\scriptsize, inner sep=4pt, left=0.25cm of b1] (b0) {\texttt{bufor[0]}\\wynik \texttt{A + B}};
+        \node[draw, rounded corners, fill=blue!5, text width=1.85cm, minimum height=0.95cm, align=center, font=\scriptsize, inner sep=4pt, right=0.25cm of b1] (b2) {\texttt{bufor[2..3]}\\kolejne wywołania};
+
+        \draw[-{Stealth[length=2.2mm]}, thick] (good.south) -- (b0.north);
+        \draw[-{Stealth[length=2.2mm]}, thick] (good.south) -- (b1.north);
+        \draw[-{Stealth[length=2.2mm]}, thick] (good.south) -- (b2.north);
     \end{tikzpicture}
     \caption{Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}
     \label{fig:bufor_ai}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \IfFileExists{png/copilot_blad.png}{
-        \includegraphics[width=0.90\textwidth]{png/copilot_blad.png}
+        \includegraphics[width=0.92\textwidth, height=0.62\textheight, keepaspectratio]{png/copilot_blad.png}
     }{
         \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/copilot\_blad.png]}\vspace{0.8cm}}}
     }
-    \caption{Zrzut ekranu z edytora Visual Studio przedstawiający ręczną korektę kodu wygenerowanego przez GitHub Copilot}
+    \caption{Zrzut ekranu z edytora Visual Studio oraz analizy GitHub Copilot przedstawiający weryfikację kodu klasy \texttt{matrix}}
     \label{fig:copilot_blad}
 \end{figure}
 
@@ -114,10 +332,10 @@ GitHub Copilot okazał się bardzo pomocny i realnie skrócił czas realizacji p
 
 Po skompilowaniu aplikacji w Visual Studio uruchomiono program główny. W oknie konsoli potwierdzono poprawne działanie wszystkich metod na macierzach $4 \times 4$, poprawne przemnożenie macierzy o wymiarze $30 \times 30$ wczytanych z pliku \texttt{dane.txt} oraz zadziałanie zabezpieczenia przy próbie pomnożenia macierzy $30 \times 30$ przez $35 \times 35$ (rysunek \ref{fig:konsola_wynik}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \IfFileExists{png/konsola_wynik.png}{
-        \includegraphics[width=0.92\textwidth]{png/konsola_wynik.png}
+        \includegraphics[width=0.92\textwidth, height=0.62\textheight, keepaspectratio]{png/konsola_wynik.png}
     }{
         \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/konsola\_wynik.png]}\vspace{0.8cm}}}
     }
@@ -127,10 +345,10 @@ Po skompilowaniu aplikacji w Visual Studio uruchomiono program główny. W oknie
 
 Następnie wygenerowano dokumentację kodu źródłowego w narzędziu \textbf{Doxygen} \cite{doxygen_manual}. Wygenerowane przez Doxygen pliki źródłowe z katalogu \texttt{latex/} (wraz z głównym plikiem \texttt{refman.tex}) przesłano do edytora online \textbf{Overleaf} \cite{overleaf_docs}, gdzie skompilowano je do gotowego pliku dokumentacji w formacie \textbf{PDF} i dołączono do repozytorium projektu (rysunek \ref{fig:doxygen_pdf}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \IfFileExists{png/doxygen_pdf.png}{
-        \includegraphics[width=0.90\textwidth]{png/doxygen_pdf.png}
+        \includegraphics[width=0.92\textwidth, height=0.62\textheight, keepaspectratio]{png/doxygen_pdf.png}
     }{
         \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/doxygen\_pdf.png]}\vspace{0.8cm}}}
     }
@@ -140,10 +358,10 @@ Następnie wygenerowano dokumentację kodu źródłowego w narzędziu \textbf{Do
 
 Postępy prac obu członków zespołu utrwalano w repozytorium GitHub za pomocą naprzemiennych commitów (rysunek \ref{fig:git_commits}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \IfFileExists{png/git_commits.png}{
-        \includegraphics[width=0.92\textwidth]{png/git_commits.png}
+        \includegraphics[width=0.92\textwidth, height=0.62\textheight, keepaspectratio]{png/git_commits.png}
     }{
         \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/git\_commits.png]}\vspace{0.8cm}}}
     }
@@ -170,7 +388,7 @@ Zgodnie z wymogami dotyczącymi dokumentowania udziału narzędzi sztucznej inte
     \endfoot
     1 & Tomasz Jelito & \textit{„Napisz deklarację klasy matrix w C++ przechowującej macierz kwadratową n x n w tablicy jednowymiarowej zarządzanej przez std::unique\_ptr<int[]> z konstruktorami i metodą alokuj(int n).”} & AI wygenerowało szkielet pliku \texttt{matrix.h}; zespół dopisał pole \texttt{pojemnosc} oraz konstruktor kopiujący wykonujący głęboką kopię. \\
     \hline
-    2 & Tomasz Jelito & \textit{„Zaimplementuj metodę alokuj(int n), która alokuje pamięć tylko gdy jest jej mniej niż n*n, a w przeciwnym razie zostawia bufor bez zmian.”} & Pierwsza odpowiedź zwalniała pamięć przy każdym wywołaniu; poprawiono warunek na \texttt{pojemnosc < wymagana\_pojemnosc}. \\
+    2 & Tomasz Jelito & \textit{„Zaimplementuj metodę alokuj(int n), która alokuje pamięć tylko gdy jest jej mniej niż n*n, a w przeciwnym razie zostawia bufor bez zmian.”} & Pierwsza odpowiedź zwalniała pamięć przy każdym wywołaniu; poprawiono warunek na \texttt{pojemnosc < wymagana}. \\
     \hline
     3 & Tomasz Jelito & \textit{„Napisz definicje metod dowroc(), przekatna(), pod\_przekatna(), nad\_przekatna() oraz szachownica() dla klasy matrix.”} & Wygenerowano poprawne podwójne pętle; zaakceptowano bezpośrednio do pliku \texttt{matrix.cpp}. \\
     \hline
@@ -188,6 +406,6 @@ Zgodnie z wymogami dotyczącymi dokumentowania udziału narzędzi sztucznej inte
     \hline
     10 & Tomasz Jelito & \textit{„Wygeneruj komentarze dokumentacyjne w standardzie Doxygen (@file, @class, @brief, @param, @return) dla całego pliku matrix.h.”} & Wygenerowano kompletne komentarze; wyeksportowano przez Doxygen do \LaTeX\ i skompilowano w Overleaf do PDF. \\
     \hline
-    11 & Jakub Basta & \textit{„Napisz w main.cpp funkcję tworzącą plik dane.txt oraz testy wczytujące dane do macierzy 30x30 i sprawdzające wyjątek mnożenia.”} & Zaakceptowano i rozszerzono o pełny zestaw testów dla wszystkich metod z specyfikacji. \\
+    11 & Jakub Basta & \textit{„Napisz w main.cpp funkcję tworzącą plik dane.txt oraz testy wczytujące dane do macierzy 30x30 i sprawdzające wyjątek mnożenia.”} & Zaakceptowano i rozszerzono o pełny zestaw testów dla wszystkich metod ze specyfikacji. \\
     \hline
 \end{longtable}

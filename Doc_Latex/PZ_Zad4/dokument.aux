@@ -23,7 +23,7 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Reprezentacja macierzy kwadratowej w ciągłej pamięci 1D}{7}{subsection.2.1}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {{2}.1}{\ignorespaces Odwzorowanie macierzy kwadratowej w jednowymiarowym bloku pamięci dynamicznej oraz idea działania metod \texttt  {diagonalna} i \texttt  {diagonalna\_k}}}{7}{figure.caption.3}\protected@file@percent }
 \newlabel{fig:pamiec_1d}{{{2}.1}{7}{Odwzorowanie macierzy kwadratowej w jednowymiarowym bloku pamięci dynamicznej oraz idea działania metod \texttt {diagonalna} i \texttt {diagonalna\_k}}{figure.caption.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Inteligentne wskaźniki w języku C++}{7}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Inteligentne wskaźniki w języku C++}{8}{subsection.2.2}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {{2}.1}{\ignorespaces Porównanie inteligentnych wskaźników C++ pod kątem zarządzania buforem macierzy}}{8}{table.caption.4}\protected@file@percent }
 \newlabel{tab:wskazniki}{{{2}.1}{8}{Porównanie inteligentnych wskaźników C++ pod kątem zarządzania buforem macierzy}{table.caption.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Inteligentna alokacja pamięci w metodzie \texttt  {alokuj(int n)}}{8}{subsection.2.3}\protected@file@percent }
@@ -34,61 +34,70 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Konfiguracja rozwiązania w Visual Studio}{9}{subsection.3.1}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {{3}.1}{\ignorespaces Struktura rozwiązania w środowisku Visual Studio z podziałem na pliki \texttt  {matrix.h}, \texttt  {matrix.cpp} oraz \texttt  {main.cpp}}}{10}{figure.caption.5}\protected@file@percent }
 \newlabel{fig:vs_struktura}{{{3}.1}{10}{Struktura rozwiązania w środowisku Visual Studio z podziałem na pliki \texttt {matrix.h}, \texttt {matrix.cpp} oraz \texttt {main.cpp}}{figure.caption.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Architektura klasy \texttt  {matrix}}{11}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Architektura klasy \texttt  {matrix}}{10}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Projekt scenariuszy testowych}{10}{subsection.3.3}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {{3}.2}{\ignorespaces Diagram klas UML przedstawiający strukturę oraz interfejs klasy \texttt  {matrix}}}{11}{figure.caption.6}\protected@file@percent }
 \newlabel{fig:uml_matrix}{{{3}.2}{11}{Diagram klas UML przedstawiający strukturę oraz interfejs klasy \texttt {matrix}}{figure.caption.6}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {{3}.1}{\ignorespaces Specyfikacja funkcjonalna metod i operatorów klasy \texttt  {matrix}}}{12}{table.caption.7}\protected@file@percent }
 \newlabel{tab:metody_opis}{{{3}.1}{12}{Specyfikacja funkcjonalna metod i operatorów klasy \texttt {matrix}}{table.caption.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Projekt scenariuszy testowych}{12}{subsection.3.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {4}Implementacja i weryfikacja}{13}{section.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Struktura plików źródłowych}{13}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Prezentacja listingów źródłowych}{13}{subsection.4.2}\protected@file@percent }
-\newlabel{lst:matrix_h}{{1}{13}{Deklaracja klasy \texttt {matrix} wraz z dokumentacją Doxygen w pliku \texttt {matrix.h}}{lstlisting.1}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces Deklaracja klasy \texttt  {matrix} wraz z dokumentacją Doxygen w pliku \texttt  {matrix.h}}}{13}{lstlisting.1}\protected@file@percent }
-\newlabel{lst:matrix_cpp}{{2}{16}{Implementacja klasy \texttt {matrix} w pliku \texttt {matrix.cpp}}{lstlisting.2}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}{\ignorespaces Implementacja klasy \texttt  {matrix} w pliku \texttt  {matrix.cpp}}}{16}{lstlisting.2}\protected@file@percent }
-\newlabel{lst:main_cpp}{{3}{25}{Plik główny \texttt {main.cpp} testujący funkcjonalność klasy \texttt {matrix} oraz zabezpieczenie mnożenia}{lstlisting.3}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}{\ignorespaces Plik główny \texttt  {main.cpp} testujący funkcjonalność klasy \texttt  {matrix} oraz zabezpieczenie mnożenia}}{25}{lstlisting.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Szczegółowa analiza i omówienie fragmentów kodu źródłowego}{13}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}Deklaracja klasy i hermetyzacja danych (\texttt  {matrix.h})}{13}{subsubsection.4.2.1}\protected@file@percent }
+\newlabel{lst:matrix_h_decl}{{1}{14}{Deklaracja pól prywatnych oraz interfejsu klasy \texttt {matrix} w pliku \texttt {matrix.h}}{lstlisting.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces Deklaracja pól prywatnych oraz interfejsu klasy \texttt  {matrix} w pliku \texttt  {matrix.h}}}{14}{lstlisting.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}Zarządzanie pamięcią: konstruktory, głęboka kopia i \texttt  {alokuj(int n)} (\texttt  {matrix.cpp})}{15}{subsubsection.4.2.2}\protected@file@percent }
+\newlabel{lst:matrix_mem}{{2}{15}{Implementacja konstruktora domyślnego, kopiującego oraz metody \texttt {alokuj(int n)}}{lstlisting.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}{\ignorespaces Implementacja konstruktora domyślnego, kopiującego oraz metody \texttt  {alokuj(int n)}}}{15}{lstlisting.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}Operacje strukturalne i wypełnianie macierzy (\texttt  {matrix.cpp})}{16}{subsubsection.4.2.3}\protected@file@percent }
+\newlabel{lst:matrix_ops_struct}{{3}{17}{Implementacja transpozycji \texttt {dowroc()}, bezkolizyjnego losowania \texttt {losuj(int x)} oraz \texttt {diagonalna\_k}}{lstlisting.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}{\ignorespaces Implementacja transpozycji \texttt  {dowroc()}, bezkolizyjnego losowania \texttt  {losuj(int x)} oraz \texttt  {diagonalna\_k}}}{17}{lstlisting.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.4}Przeładowane operatory, bufor cykliczny i kontrola wymiarów (\texttt  {matrix.cpp})}{18}{subsubsection.4.2.4}\protected@file@percent }
+\newlabel{lst:matrix_operators}{{4}{18}{Implementacja operatora mnożenia z kontrolą wymiarów i buforem cyklicznym oraz operatorów \texttt {+=} i \texttt {()(double)}}{lstlisting.4}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4}{\ignorespaces Implementacja operatora mnożenia z kontrolą wymiarów i buforem cyklicznym oraz operatorów \texttt  {+=} i \texttt  {()(double)}}}{18}{lstlisting.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.5}Wczytywanie pliku \texttt  {dane.txt} i testy weryfikacyjne (\texttt  {main.cpp})}{19}{subsubsection.4.2.5}\protected@file@percent }
+\newlabel{lst:main_tests}{{5}{19}{Wczytywanie macierzy $30 \times 30$ z pliku \texttt {dane.txt} oraz weryfikacja wyjątku mnożenia w pliku \texttt {main.cpp}}{lstlisting.5}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {5}{\ignorespaces Wczytywanie macierzy $30 \times 30$ z pliku \texttt  {dane.txt} oraz weryfikacja wyjątku mnożenia w pliku \texttt  {main.cpp}}}{19}{lstlisting.5}\protected@file@percent }
 \abx@aux@cite{0}{github_copilot_docs}
 \abx@aux@segm{0}{0}{github_copilot_docs}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Charakterystyka narzędzia GitHub Copilot i przebieg współpracy z AI}{28}{subsection.4.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {{4}.1}{\ignorespaces Okno GitHub Copilot Chat w środowisku Visual Studio z widocznym promptem użytkownika oraz wygenerowaną odpowiedzią AI}}{29}{figure.caption.8}\protected@file@percent }
-\newlabel{fig:copilot_chat}{{{4}.1}{29}{Okno GitHub Copilot Chat w środowisku Visual Studio z widocznym promptem użytkownika oraz wygenerowaną odpowiedzią AI}{figure.caption.8}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}Trudności implementacyjne — w czym AI sobie nie radziło i jakie błędy popełniało?}{30}{subsubsection.4.3.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {{4}.2}{\ignorespaces Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}}{31}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:bufor_ai}{{{4}.2}{31}{Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}{figure.caption.9}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {{4}.3}{\ignorespaces Zrzut ekranu z edytora Visual Studio przedstawiający ręczną korektę kodu wygenerowanego przez GitHub Copilot}}{32}{figure.caption.10}\protected@file@percent }
-\newlabel{fig:copilot_blad}{{{4}.3}{32}{Zrzut ekranu z edytora Visual Studio przedstawiający ręczną korektę kodu wygenerowanego przez GitHub Copilot}{figure.caption.10}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}W czym sztuczna inteligencja pomogła?}{33}{subsubsection.4.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Wyniki działania programu, Doxygen PDF (Overleaf) oraz historia GitHub}{33}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Charakterystyka narzędzia GitHub Copilot i przebieg współpracy z AI}{20}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}Trudności implementacyjne — w czym AI sobie nie radziło i jakie błędy popełniało?}{20}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {{4}.1}{\ignorespaces Okno GitHub Copilot Chat w środowisku Visual Studio z widocznym promptem użytkownika oraz wygenerowaną odpowiedzią AI}}{21}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:copilot_chat}{{{4}.1}{21}{Okno GitHub Copilot Chat w środowisku Visual Studio z widocznym promptem użytkownika oraz wygenerowaną odpowiedzią AI}{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {{4}.2}{\ignorespaces Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}}{23}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:bufor_ai}{{{4}.2}{23}{Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}{figure.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {{4}.3}{\ignorespaces Zrzut ekranu z edytora Visual Studio oraz analizy GitHub Copilot przedstawiający weryfikację kodu klasy \texttt  {matrix}}}{23}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:copilot_blad}{{{4}.3}{23}{Zrzut ekranu z edytora Visual Studio oraz analizy GitHub Copilot przedstawiający weryfikację kodu klasy \texttt {matrix}}{figure.caption.10}{}}
 \abx@aux@cite{0}{doxygen_manual}
 \abx@aux@segm{0}{0}{doxygen_manual}
 \abx@aux@cite{0}{overleaf_docs}
 \abx@aux@segm{0}{0}{overleaf_docs}
-\@writefile{lof}{\contentsline {figure}{\numberline {{4}.4}{\ignorespaces Wynik działania programu głównego w oknie konsoli Visual Studio (testy metod, operatorów, macierzy $n=30$ oraz obsługi wyjątków)}}{34}{figure.caption.11}\protected@file@percent }
-\newlabel{fig:konsola_wynik}{{{4}.4}{34}{Wynik działania programu głównego w oknie konsoli Visual Studio (testy metod, operatorów, macierzy $n=30$ oraz obsługi wyjątków)}{figure.caption.11}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {{4}.5}{\ignorespaces Dokumentacja klasy \texttt  {matrix} wygenerowana przez narzędzie Doxygen i skompilowana do formatu PDF za pośrednictwem serwisu Overleaf}}{34}{figure.caption.12}\protected@file@percent }
-\newlabel{fig:doxygen_pdf}{{{4}.5}{34}{Dokumentacja klasy \texttt {matrix} wygenerowana przez narzędzie Doxygen i skompilowana do formatu PDF za pośrednictwem serwisu Overleaf}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}W czym sztuczna inteligencja pomogła?}{24}{subsubsection.4.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Wyniki działania programu, Doxygen PDF (Overleaf) oraz historia GitHub}{24}{subsection.4.4}\protected@file@percent }
 \gdef \LT@i {\LT@entry 
     {1}{29.87181pt}\LT@entry 
     {1}{77.84142pt}\LT@entry 
     {1}{168.89014pt}\LT@entry 
     {1}{148.9733pt}}
-\@writefile{lof}{\contentsline {figure}{\numberline {{4}.6}{\ignorespaces Historia zatwierdzonych zmian (commitów) obu autorów w zdalnym repozytorium GitHub}}{35}{figure.caption.13}\protected@file@percent }
-\newlabel{fig:git_commits}{{{4}.6}{35}{Historia zatwierdzonych zmian (commitów) obu autorów w zdalnym repozytorium GitHub}{figure.caption.13}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Rejestr promptów wydawanych podczas tworzenia kodu (prawa autorskie)}{35}{subsection.4.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {{4}.1}{\ignorespaces Szczegółowy rejestr promptów wydawanych narzędziu GitHub Copilot oraz weryfikacja odpowiedzi AI}}{35}{table.4.1}\protected@file@percent }
-\newlabel{tab:prompty}{{{4}.1}{35}{Rejestr promptów wydawanych podczas tworzenia kodu (prawa autorskie)}{table.4.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Wnioski}{37}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Podsumowanie techniczne}{37}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Aspekty inżynieryjne i współpraca z GitHub Copilot}{37}{subsection.5.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {{5}.1}{\ignorespaces Cztery filary inżynierskie zrealizowanego projektu klasy \texttt  {matrix}}}{38}{figure.caption.14}\protected@file@percent }
-\newlabel{fig:filary_projektu}{{{5}.1}{38}{Cztery filary inżynierskie zrealizowanego projektu klasy \texttt {matrix}}{figure.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {{4}.4}{\ignorespaces Wynik działania programu głównego w oknie konsoli Visual Studio (testy metod, operatorów, macierzy $n=30$ oraz obsługi wyjątków)}}{25}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:konsola_wynik}{{{4}.4}{25}{Wynik działania programu głównego w oknie konsoli Visual Studio (testy metod, operatorów, macierzy $n=30$ oraz obsługi wyjątków)}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Rejestr promptów wydawanych podczas tworzenia kodu (prawa autorskie)}{25}{subsection.4.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {{4}.1}{\ignorespaces Szczegółowy rejestr promptów wydawanych narzędziu GitHub Copilot oraz weryfikacja odpowiedzi AI}}{25}{table.4.1}\protected@file@percent }
+\newlabel{tab:prompty}{{{4}.1}{25}{Rejestr promptów wydawanych podczas tworzenia kodu (prawa autorskie)}{table.4.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Wnioski}{27}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Podsumowanie techniczne}{27}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Aspekty inżynieryjne i współpraca z GitHub Copilot}{27}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {{4}.5}{\ignorespaces Dokumentacja klasy \texttt  {matrix} wygenerowana przez narzędzie Doxygen i skompilowana do formatu PDF za pośrednictwem serwisu Overleaf}}{28}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:doxygen_pdf}{{{4}.5}{28}{Dokumentacja klasy \texttt {matrix} wygenerowana przez narzędzie Doxygen i skompilowana do formatu PDF za pośrednictwem serwisu Overleaf}{figure.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {{4}.6}{\ignorespaces Historia zatwierdzonych zmian (commitów) obu autorów w zdalnym repozytorium GitHub}}{29}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:git_commits}{{{4}.6}{29}{Historia zatwierdzonych zmian (commitów) obu autorów w zdalnym repozytorium GitHub}{figure.caption.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {{5}.1}{\ignorespaces Cztery filary inżynierskie zrealizowanego projektu klasy \texttt  {matrix}}}{29}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:filary_projektu}{{{5}.1}{29}{Cztery filary inżynierskie zrealizowanego projektu klasy \texttt {matrix}}{figure.caption.14}{}}
 \abx@aux@nociteall
-\@writefile{toc}{\contentsline {section}{Literatura}{39}{figure.caption.14}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Spis rysunków}{40}{section*.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Spis tabel}{41}{section*.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Spis listingów}{42}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Literatura}{30}{figure.caption.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Spis rysunków}{31}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Spis tabel}{32}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Spis listingów}{33}{section*.15}\protected@file@percent }
 \abx@aux@read@bbl@mdfivesum{C681244650F5ED8767108AB79BCD1C2D}
 \abx@aux@read@bblrerun
 \abx@aux@defaultrefcontext{0}{stroustrup2014}{none/global//global/global/global}
@@ -99,4 +108,4 @@
 \abx@aux@defaultrefcontext{0}{doxygen_manual}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{git_docs}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{overleaf_docs}{none/global//global/global/global}
-\gdef \@abspage@last{42}
+\gdef \@abspage@last{33}
