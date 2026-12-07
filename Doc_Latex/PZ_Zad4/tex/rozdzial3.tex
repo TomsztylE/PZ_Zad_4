@@ -1,0 +1,106 @@
+\section{Projektowanie}
+
+\subsection{Konfiguracja rozwiązania w Visual Studio}
+
+Projekt utworzono w środowisku Microsoft Visual Studio jako rozwiązanie o nazwie \texttt{Projekt\_Matrix}, zawierające aplikację konsolową w języku C++. Struktura katalogów projektu została podzielona zgodnie z wymogami zadania na osobne pliki nagłówkowe, źródłowe oraz plik danych wejściowych:
+
+\begin{itemize}
+	\item \texttt{Header Files/matrix.h} — deklaracja klasy \texttt{matrix}, pól prywatnych oraz wszystkich metod i operatorów wraz z komentarzami w formacie Doxygen.
+	\item \texttt{Source Files/matrix.cpp} — implementacja konstruktorów, destruktora, metod manipulujących macierzą oraz operatorów.
+	\item \texttt{Source Files/main.cpp} — program główny wczytujący dane z pliku \texttt{dane.txt} i testujący wszystkie metody klasy \texttt{matrix}.
+	\item \texttt{dane.txt} — plik tekstowy przechowujący ponad 900 liczb całkowitych do zasilania macierzy o wymiarze $n = 30$.
+\end{itemize}
+
+Widok drzewa plików projektu w oknie \textit{Eksploratora rozwiązań} (Solution Explorer) przedstawiono na rysunku \ref{fig:vs_struktura}.
+
+\begin{figure}[H]
+	\centering
+	\IfFileExists{png/vs_struktura.png}{
+		\includegraphics[width=0.48\textwidth]{png/vs_struktura.png}
+	}{
+		\fbox{\parbox{0.7\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/vs\_struktura.png]}\vspace{0.8cm}}}
+	}
+	\caption{Struktura rozwiązania w środowisku Visual Studio z podziałem na pliki \texttt{matrix.h}, \texttt{matrix.cpp} oraz \texttt{main.cpp}}
+	\label{fig:vs_struktura}
+\end{figure}
+
+\subsection{Architektura klasy \texttt{matrix}}
+
+Klasa \texttt{matrix} ukrywa szczegóły zarządzania pamięcią w sekcji prywatnej (\texttt{int n}, \texttt{int pojemnosc}, \texttt{std::unique\_ptr<int[]> dane}) i udostępnia spójny interfejs publiczny. Większość metod zwraca referencję do bieżącego obiektu (\texttt{matrix\&}), co pozwala na kaskadowe wywoływanie operacji.
+
+Architekturę klasy \texttt{matrix} wraz z jej polami, metodami oraz funkcjami zaprzyjaźnionymi zilustrowano na diagramie klas UML na rysunku \ref{fig:uml_matrix}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\node[draw, fill=blue!12, minimum width=13.8cm, minimum height=0.8cm, align=center, font=\ttfamily\small\bfseries] (h) at (0, 5.2) {matrix};
+		\node[draw, fill=blue!4, text width=13.4cm, align=left, font=\ttfamily\scriptsize, inner sep=6pt] (a) at (0, 4.1) {
+			- n : int \\
+			- pojemnosc : int \\
+			- dane : std::unique\_ptr<int[]>
+		};
+		\node[draw, fill=blue!4, text width=13.4cm, align=left, font=\ttfamily\scriptsize, inner sep=6pt] (m) at (0, -0.3) {
+			+ matrix(), \quad matrix(n : int), \quad matrix(n : int, t : int*), \quad matrix(m : const matrix\&) \\
+			+ operator=(m : const matrix\&) : matrix\&, \quad \textasciitilde matrix() \\
+			+ alokuj(n : int) : matrix\& \\
+			+ wstaw(x : int, y : int, wartosc : int) : matrix\&, \quad pokaz(x : int, y : int) : int \{const\} \\
+			+ dowroc() : matrix\&, \quad losuj() : matrix\&, \quad losuj(x : int) : matrix\& \\
+			+ diagonalna(t : int*) : matrix\&, \quad diagonalna\_k(k : int, t : int*) : matrix\& \\
+			+ kolumna(x : int, t : int*) : matrix\&, \quad wiersz(y : int, t : int*) : matrix\& \\
+			+ przekatna() : matrix\&, \quad pod\_przekatna() : matrix\&, \quad nad\_przekatna() : matrix\& \\
+			+ szachownica() : matrix\& \\
+			+ operator+(m : matrix\&) : matrix\&, \quad operator*(m : matrix\&) : matrix\& \\
+			+ operator+(a : int) : matrix\&, \quad operator*(a : int) : matrix\&, \quad operator-(a : int) : matrix\& \\
+			+ operator++(int) : matrix\&, \quad operator--(int) : matrix\& \\
+			+ operator+=(a : int) : matrix\&, \quad operator-=(a : int) : matrix\&, \quad operator*=(a : int) : matrix\& \\
+			+ operator()(d : double) : matrix\& \\
+			+ operator==(m : const matrix\&) : bool \{const\}, \quad operator>(...) : bool \{const\}, \quad operator<(...) : bool \{const\} \\
+			\rule{\linewidth}{0.4pt} \\
+			<<friend>> + operator+(a : int, m : matrix\&) : matrix, \quad operator*(a : int, m : matrix\&) : matrix \\
+			<<friend>> + operator-(a : int, m : matrix\&) : matrix, \quad operator<<(o : ostream\&, m : const matrix\&) : ostream\&
+		};
+	\end{tikzpicture}
+	\caption{Diagram klas UML przedstawiający strukturę oraz interfejs klasy \texttt{matrix}}
+	\label{fig:uml_matrix}
+\end{figure}
+
+Szczegółowy opis działania poszczególnych grup metod klasy \texttt{matrix} przedstawiono w tabeli \ref{tab:metody_opis}.
+
+\begin{table}[H]
+	\centering
+	\caption{Specyfikacja funkcjonalna metod i operatorów klasy \texttt{matrix}}
+	\label{tab:metody_opis}
+	\begin{tabular}{|p{3.6cm}|p{9.8cm}|}
+		\hline
+		\textbf{Metoda / Operator} & \textbf{Zasada działania} \\
+		\hline
+		\texttt{matrix()}, \texttt{matrix(n)}, \texttt{matrix(n, t)}, \texttt{matrix(m)} & Konstruktor domyślny nie alokuje pamięci (\texttt{n=0}). Konstruktory parametryczne wywołują \texttt{alokuj(n)} i opcjonalnie przepisują zawartość tablicy \texttt{t}. Konstruktor kopiujący wykonuje głęboką kopię bufora. \\
+		\hline
+		\texttt{alokuj(int n)} & Alokuje tablicę $n \times n$, gdy brak pamięci lub gdy dotychczasowa pojemność jest mniejsza od $n^2$; przy większej pojemności pozostawia alokację bez zmian. \\
+		\hline
+		\texttt{wstaw}, \texttt{pokaz} & Zapisuje wartość w wierszu \texttt{x} i kolumnie \texttt{y} oraz zwraca element $(x, y)$ z kontrolą poprawności indeksów. \\
+		\hline
+		\texttt{dowroc()} & Zamienia wiersze z kolumnami (transpozycja macierzy kwadratowej w miejscu). \\
+		\hline
+		\texttt{losuj()}, \texttt{losuj(int x)} & Wypełnia całą macierz cyframi $0\text{--}9$ lub losuje $x$ unikalnych pozycji (za pomocą \texttt{std::shuffle}) i wpisuje w nie cyfry $0\text{--}9$. \\
+		\hline
+		\texttt{diagonalna}, \texttt{diagonalna\_k} & Wpisuje wartości tablicy \texttt{t} na główną przekątną ($k=0$), przekątną przesuniętą w górę ($k > 0$) lub w dół ($k < 0$), zerując pozostałe pola. \\
+		\hline
+		\texttt{przekatna}, \texttt{pod\_przekatna}, \texttt{nad\_przekatna}, \texttt{szachownica} & Wypełniają macierz wartościami $0$ i $1$ zgodnie z regułami położenia względem przekątnej lub wzorem szachownicy $(i + j) \bmod 2$. \\
+		\hline
+		Operatory $+$, $*$, $-$, \texttt{++}, \texttt{--}, \texttt{+=}, \texttt{-=}, \texttt{*=}, \texttt{()(double)} & Realizują operacje algebraiczne na macierzach i skalarach. Operator mnożenia macierzy weryfikuje zgodność wymiarów i rzuca wyjątek \texttt{std::invalid\_argument} przy niezgodnych rozmiarach. \\
+		\hline
+		Operatory \texttt{==}, \texttt{>}, \texttt{<} & Porównują kolejno wszystkie odpowiadające sobie elementy macierzy $A(i, j)$ i $B(i, j)$. \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{Projekt scenariuszy testowych}
+
+W celu pełnej weryfikacji działania programu w pliku \texttt{main.cpp} zaprojektowano cztery bloki testowe:
+\begin{itemize}
+	\item testy jednostkowe wszystkich konstruktorów oraz metod wypełniających i przekształcających na macierzy poglądowej $4 \times 4$,
+	\item testy wszystkich operatorów arytmetycznych, przyrostkowych, złożonych i porównania na macierzach $3 \times 3$,
+	\item test wydajnościowo-poprawnościowy dla macierzy o wymiarze $n = 30$ wczytanych z pliku tekstowego \texttt{dane.txt},
+	\item test negatywny sprawdzający działanie zabezpieczenia przed mnożeniem macierzy o różnych wymiarach ($30 \times 30$ oraz $35 \times 35$).
+\end{itemize}

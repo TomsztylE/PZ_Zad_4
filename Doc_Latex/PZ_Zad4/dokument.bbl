@@ -1,0 +1,197 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{stroustrup2014}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=4975813514faee20fb6fcdb39a08af6f}{%
+           family={Stroustrup},
+           familyi={S\bibinitperiod},
+           given={Bjarne},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Gliwice}%
+      }
+      \list{publisher}{1}{%
+        {Wydawnictwo Helion}%
+      }
+      \strng{namehash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{fullhash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{fullhashraw}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{bibnamehash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{authorbibnamehash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{authornamehash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{authorfullhash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{authorfullhashraw}{4975813514faee20fb6fcdb39a08af6f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Język C++. Kompendium wiedzy}
+      \field{year}{2014}
+    \endentry
+    \entry{cppref_unique_ptr}{online}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{Dokumentacja referencyjna inteligentnego wskaźnika std::unique\_ptr (cppreference.com)}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://en.cppreference.com/w/cpp/memory/unique_ptr
+      \endverb
+      \verb{url}
+      \verb https://en.cppreference.com/w/cpp/memory/unique_ptr
+      \endverb
+    \endentry
+    \entry{gregoire2022}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=704e326311eede1c3d28710431e702c4}{%
+           family={Gregoire},
+           familyi={G\bibinitperiod},
+           given={Marc},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Gliwice}%
+      }
+      \list{publisher}{1}{%
+        {Wydawnictwo Helion}%
+      }
+      \strng{namehash}{704e326311eede1c3d28710431e702c4}
+      \strng{fullhash}{704e326311eede1c3d28710431e702c4}
+      \strng{fullhashraw}{704e326311eede1c3d28710431e702c4}
+      \strng{bibnamehash}{704e326311eede1c3d28710431e702c4}
+      \strng{authorbibnamehash}{704e326311eede1c3d28710431e702c4}
+      \strng{authornamehash}{704e326311eede1c3d28710431e702c4}
+      \strng{authorfullhash}{704e326311eede1c3d28710431e702c4}
+      \strng{authorfullhashraw}{704e326311eede1c3d28710431e702c4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{C++20 dla zaawansowanych}
+      \field{year}{2022}
+    \endentry
+    \entry{meyers2015}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=3dc4123e736046180090838030b8a59c}{%
+           family={Meyers},
+           familyi={M\bibinitperiod},
+           given={Scott},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Gliwice}%
+      }
+      \list{publisher}{1}{%
+        {Wydawnictwo Helion}%
+      }
+      \strng{namehash}{3dc4123e736046180090838030b8a59c}
+      \strng{fullhash}{3dc4123e736046180090838030b8a59c}
+      \strng{fullhashraw}{3dc4123e736046180090838030b8a59c}
+      \strng{bibnamehash}{3dc4123e736046180090838030b8a59c}
+      \strng{authorbibnamehash}{3dc4123e736046180090838030b8a59c}
+      \strng{authornamehash}{3dc4123e736046180090838030b8a59c}
+      \strng{authorfullhash}{3dc4123e736046180090838030b8a59c}
+      \strng{authorfullhashraw}{3dc4123e736046180090838030b8a59c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Skuteczny nowoczesny C++. 42 wskazówki jak efektywnie korzystać z C++11 i C++14}
+      \field{year}{2015}
+      \true{nocite}
+    \endentry
+    \entry{github_copilot_docs}{online}{}{}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labeltitlesource}{title}
+      \field{title}{Oficjalna dokumentacja narzędzia GitHub Copilot w środowisku Visual Studio}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://docs.github.com/en/copilot
+      \endverb
+      \verb{url}
+      \verb https://docs.github.com/en/copilot
+      \endverb
+    \endentry
+    \entry{doxygen_manual}{online}{}{}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labeltitlesource}{title}
+      \field{title}{Oficjalna strona i dokumentacja generatora dokumentacji Doxygen}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://www.doxygen.nl/manual/index.html
+      \endverb
+      \verb{url}
+      \verb https://www.doxygen.nl/manual/index.html
+      \endverb
+    \endentry
+    \entry{git_docs}{online}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{Oficjalna dokumentacja systemu kontroli wersji Git}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://git-scm.com/doc
+      \endverb
+      \verb{url}
+      \verb https://git-scm.com/doc
+      \endverb
+    \endentry
+    \entry{overleaf_docs}{online}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{Dokumentacja edytora online Overleaf oraz systemu składu tekstu LaTeX}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://www.overleaf.com/learn
+      \endverb
+      \verb{url}
+      \verb https://www.overleaf.com/learn
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

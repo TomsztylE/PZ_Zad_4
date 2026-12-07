@@ -1,0 +1,99 @@
+% ------------------------------------------------------------------------
+% PAKIETY
+% ------------------------------------------------------------------------
+
+% pakiety matematyczne
+\usepackage{mathrsfs}
+\usepackage{eucal}
+\usepackage{amssymb}
+\usepackage{amsmath}
+
+% język polski i klawiatura
+\usepackage[polish]{babel}
+\usepackage[OT4]{polski}
+
+% obsługa pdf'a
+\usepackage[pdftex,usenames,dvipsnames]{color}
+\usepackage[pdftex,pagebackref=false,draft=false,pdfpagelabels=false,colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=green,pdfstartview=FitH,pdfstartpage=1,pdfpagemode=UseOutlines,bookmarks=true,bookmarksopen=true,bookmarksopenlevel=2,bookmarksnumbered=true,pdfauthor={Dawid Kotlarski},pdftitle={Dokumentacja Projektowa},pdfsubject={},pdfkeywords={transient recovery voltage trv},unicode=true]{hyperref}
+
+% bibliografia (usunięto konfliktujący pakiet hypernat)
+\usepackage[
+backend=biber,
+style=numeric,
+sorting=none
+]{biblatex}
+\addbibresource{bibliografia.bib}
+
+% grafika i geometria strony
+\usepackage{extsizes}
+\usepackage[final]{graphicx}
+\graphicspath{{png/}{rys/}}
+\usepackage[a4paper,left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% strona tytułowa
+\usepackage{strona_tytulowa}
+
+% inne
+\usepackage[hide]{todo}
+\usepackage[sf,bf,outermarks]{titlesec}
+\usepackage{tocloft}
+\usepackage{expdlist}
+\usepackage{flafter}
+\usepackage{array}
+\usepackage[format=hang,labelsep=period,labelfont={bf,small},textfont=small]{caption}
+\usepackage{appendix}
+\usepackage{floatflt}
+\usepackage{here}
+\usepackage{makeidx}
+\usepackage{sectsty}
+\usepackage{longtable}
+
+% ============
+% Ustawienia listingów do kodu
+% ============
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+	backgroundcolor=\color{backcolour},   
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{blue},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\footnotesize,
+	breakatwhitespace=false,         
+	breaklines=true,                 
+	captionpos=b,                    
+	keepspaces=true,                 
+	numbers=left,                    
+	numbersep=5pt,                  
+	showspaces=false,                
+	showstringspaces=false,
+	showtabs=false,                  
+	tabsize=2,
+	extendedchars=true,
+	literate=
+		{ą}{{\k{a}}}1 {ć}{{\'c}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1 {ń}{{\'n}}1
+		{ó}{{\'o}}1 {ś}{{\'s}}1 {ź}{{\'z}}1 {ż}{{\.z}}1
+		{Ą}{{\k{A}}}1 {Ć}{{\'C}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1 {Ń}{{\'N}}1
+		{Ó}{{\'O}}1 {Ś}{{\'S}}1 {Ź}{{\'Z}}1 {Ż}{{\.Z}}1
+}
+\lstset{style=mystyle}
+
+% PAGINA GÓRNA I DOLNA
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\scriptsize DOKUMENTACJA PROJEKTU - ZAAWANSOWANE PROGRAMOWANIE \\ 
+\normalsize\sffamily \thepage}
+\fancyhead[C]{\footnotesize \textit{AKADEMIA NAUK STOSOWANYCH W NOWYM SĄCZU}\\}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.multipart, fit, shadows}

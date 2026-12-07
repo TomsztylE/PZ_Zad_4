@@ -1,0 +1,100 @@
+\section{Analiza problemu}
+
+\subsection{Reprezentacja macierzy kwadratowej w ciągłej pamięci 1D}
+
+Macierz kwadratowa $A$ o wymiarze $n \times n$ składa się z $n^2$ elementów całkowitych ułożonych w $n$ wierszach i $n$ kolumnach. Tradycyjne alokowanie macierzy dwuwymiarowej za pomocą tablicy wskaźników (\texttt{int**}) wiąże się z koniecznością wykonania $n + 1$ oddzielnych alokacji na stercie, rozproszeniem danych w pamięci operacyjnej oraz pogorszeniem wydajności pamięci podręcznej procesora (CPU cache).
+
+W niniejszym projekcie zastosowano ciągłą reprezentację liniową (układ wierszowy, \textit{row-major order}). Wszystkie elementy macierzy przechowywane są w jednym spójnym bloku o długości $n \cdot n$. Przeliczenie współrzędnych dwuwymiarowych $(x, y)$ — gdzie $x$ oznacza numer wiersza, a $y$ numer kolumny — na indeks jednowymiarowy $idx$ odbywa się według zależności:
+\begin{equation}
+    idx(x, y) = x \cdot n + y
+\end{equation}
+
+Schemat odwzorowania macierzy logicznej $4 \times 4$ na ciągły blok pamięci jednowymiarowej oraz wyznaczanie przesuniętej przekątnej w metodzie \texttt{diagonalna\_k} przedstawiono na rysunku \ref{fig:pamiec_1d}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \node[font=\small\bfseries] at (1.7, 3.3) {Widok logiczny 2D ($n=4$)};
+        \foreach \r in {0,1,2,3} {
+            \foreach \c in {0,1,2,3} {
+                \ifnum\r=\c
+                    \node[draw, fill=green!18, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.5 - \r*0.85) {$a_{\r,\c}$};
+                \else
+                    \pgfmathtruncatemacro{\diff}{\c - \r}
+                    \ifnum\diff=1
+                        \node[draw, fill=orange!18, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.5 - \r*0.85) {$a_{\r,\c}$};
+                    \else
+                        \node[draw, fill=blue!5, minimum width=0.85cm, minimum height=0.85cm, font=\small] at (\c*0.85 + 0.425, 2.5 - \r*0.85) {$a_{\r,\c}$};
+                    \fi
+                \fi
+            }
+        }
+
+        \node[font=\scriptsize, anchor=west] at (4.1, 2.2) {\colorbox{green!18}{\strut} Przekątna główna ($k=0$)};
+        \node[font=\scriptsize, anchor=west] at (4.1, 1.5) {\colorbox{orange!18}{\strut} Przesunięta przekątna ($k=+1$)};
+        \node[font=\scriptsize, anchor=west] at (4.1, 0.8) {\texttt{idx = x * n + y}};
+
+        \node[font=\small\bfseries] at (5.5, -1.0) {Ciągły blok pamięci 1D (\texttt{std::unique\_ptr<int[]> dane})};
+        \foreach \i in {0,...,11} {
+            \pgfmathtruncatemacro{\r}{\i / 4}
+            \pgfmathtruncatemacro{\c}{mod(\i, 4)}
+            \ifnum\r=\c
+                \node[draw, fill=green!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -1.8) {$a_{\r,\c}$};
+            \else
+                \pgfmathtruncatemacro{\diff}{\c - \r}
+                \ifnum\diff=1
+                    \node[draw, fill=orange!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -1.8) {$a_{\r,\c}$};
+                \else
+                    \node[draw, fill=blue!5, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (\i*0.72 + 0.5, -1.8) {$a_{\r,\c}$};
+                \fi
+            \fi
+            \node[font=\tiny] at (\i*0.72 + 0.5, -2.35) {[\i]};
+        }
+        \node[draw, fill=gray!10, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (12*0.72 + 0.5, -1.8) {$\cdots$};
+        \node[draw, fill=green!18, minimum width=0.72cm, minimum height=0.75cm, font=\scriptsize] at (13*0.72 + 0.5, -1.8) {$a_{3,3}$};
+        \node[font=\tiny] at (13*0.72 + 0.5, -2.35) {[15]};
+    \end{tikzpicture}
+    \caption{Odwzorowanie macierzy kwadratowej w jednowymiarowym bloku pamięci dynamicznej oraz idea działania metod \texttt{diagonalna} i \texttt{diagonalna\_k}}
+    \label{fig:pamiec_1d}
+\end{figure}
+
+\subsection{Inteligentne wskaźniki w języku C++}
+
+Zgodnie ze specyfikacją zadania pamięć macierzy musi być zarządzana dynamicznie przy pomocy inteligentnych wskaźników z nagłówka \texttt{<memory>} (\texttt{unique\_ptr}, \texttt{shared\_ptr} lub \texttt{weak\_ptr}) \cite{stroustrup2014, cppref_unique_ptr}. W tabeli \ref{tab:wskazniki} porównano własności tych trzech mechanizmów w kontekście klasy \texttt{matrix}.
+
+\begin{table}[H]
+    \centering
+    \caption{Porównanie inteligentnych wskaźników C++ pod kątem zarządzania buforem macierzy}
+    \label{tab:wskazniki}
+    \begin{tabular}{|p{3.0cm}|p{3.6cm}|p{6.8cm}|}
+        \hline
+        \textbf{Wskaźnik} & \textbf{Semantyka własności} & \textbf{Charakterystyka i uzasadnienie wyboru} \\
+        \hline
+        \texttt{std::unique\_ptr} & Wyłączna własność (\textit{unique ownership}) & Zerowy narzut pamięciowy i czasowy względem surowego wskaźnika. Gwarantuje automatyczne zwolnienie pamięci w destruktorze (idiom RAII). Wybrany jako główny mechanizm przechowywania tablicy \texttt{dane}. \\
+        \hline
+        \texttt{std::shared\_ptr} & Współdzielona własność (\textit{shared ownership}) & Utrzymuje atomowy licznik referencji; przy modyfikacji pojedynczej macierzy wymagałby ręcznego kopiowania przy zapisie (\textit{copy-on-write}), aby zmiana w obiekcie $A$ nie modyfikowała kopii $B$. \\
+        \hline
+        \texttt{std::weak\_ptr} & Słaby obserwator (\textit{non-owning}) & Nie zarządza czasem życia zasobu; służy wyłącznie do bezpiecznego odpytywania obiektu zarządzanego przez \texttt{shared\_ptr}. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Ponieważ obiekt \texttt{std::unique\_ptr<int[]>} nie dopuszcza płytkiego kopiowania, w klasie \texttt{matrix} zaimplementowano własny konstruktor kopiujący \texttt{matrix(const matrix\& m)} oraz operator przypisania \texttt{operator=}, które alokują odrębny obszar pamięci i wykonują głęboką kopię wartości.
+
+\subsection{Inteligentna alokacja pamięci w metodzie \texttt{alokuj(int n)}}
+
+Metoda \texttt{alokuj(int n)} realizuje optymalizację zarządzania buforem poprzez rozdzielenie logicznego wymiaru macierzy (\texttt{n}) od fizycznej pojemności zaalokowanej tablicy (\texttt{pojemnosc}):
+\begin{enumerate}
+    \item Gdy pamięć nie była jeszcze zaalokowana (\texttt{dane == nullptr}), następuje alokacja tablicy o rozmiarze $n \cdot n$ i zapisanie tej wartości w polu \texttt{pojemnosc}.
+    \item Gdy pamięć była już zaalokowana, ale jej rozmiar jest mniejszy od żądanego (\texttt{pojemnosc < n * n}), dotychczasowy bufor jest zwalniany (\texttt{dane.reset()}), a następnie alokowany ponownie w większym rozmiarze.
+    \item Gdy zaalokowanej pamięci jest więcej lub tyle samo niż wymaga nowy rozmiar (\texttt{pojemnosc >= n * n}), \textbf{alokacja pozostaje bez zmian} — unika się zbędnego wywoływania alokatora systemowego, aktualizując wyłącznie logiczny wymiar \texttt{n} i zerując elementy robocze.
+\end{enumerate}
+
+\subsection{Złożoność obliczeniowa operacji macierzowych}
+
+Zaimplementowane metody charakteryzują się następującą złożonością czasową w funkcji wymiaru macierzy $n$:
+\begin{itemize}
+    \item \textbf{Odczyt i zapis pojedynczego pola (\texttt{pokaz}, \texttt{wstaw}):} czas stały $O(1)$.
+    \item \textbf{Dodawanie, odejmowanie, transpozycja i operacje skalarne:} czas liniowy względem liczby komórek macierzy, czyli $O(n^2)$.
+    \item \textbf{Mnożenie dwóch macierzy kwadratowych (\texttt{operator*(matrix\& m)}):} klasyczny algorytm iloczynu macierzy oparty na trzech zagnieżdżonych pętlach wymaga $n^3$ operacji mnożenia i dodawania, co daje złożoność sześcienną $O(n^3)$ \cite{gregoire2022}.
+\end{itemize}

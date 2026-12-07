@@ -1,0 +1,164 @@
+\section{Implementacja i weryfikacja}
+
+\subsection{Struktura plików źródłowych}
+
+Implementacja projektu została podzielona na trzy pliki źródłowe i nagłówkowe, udokumentowane komentarzami zgodnymi ze składnią generatora Doxygen:
+\begin{itemize}
+    \item \texttt{matrix.h} — plik nagłówkowy z deklaracją klasy \texttt{matrix}.
+    \item \texttt{matrix.cpp} — plik źródłowy z definicjami metod i operatorów.
+    \item \texttt{main.cpp} — główny plik uruchomieniowy wczytujący dane z pliku i testujący wszystkie metody.
+\end{itemize}
+
+\subsection{Prezentacja listingów źródłowych}
+
+Listing \ref{lst:matrix_h} przedstawia deklarację klasy \texttt{matrix} w pliku nagłówkowym \texttt{matrix.h}.
+
+\IfFileExists{kod/matrix.h}{
+    \lstinputlisting[caption={Deklaracja klasy \texttt{matrix} wraz z dokumentacją Doxygen w pliku \texttt{matrix.h}}, label={lst:matrix_h}]{kod/matrix.h}
+}{\textit{Brak pliku \texttt{kod/matrix.h} w repozytorium Overleaf.}}
+
+Na listingu \ref{lst:matrix_cpp} zamieszczono pełną implementację metod i operatorów klasy \texttt{matrix} w pliku \texttt{matrix.cpp}.
+
+\IfFileExists{kod/matrix.cpp}{
+    \lstinputlisting[caption={Implementacja klasy \texttt{matrix} w pliku \texttt{matrix.cpp}}, label={lst:matrix_cpp}]{kod/matrix.cpp}
+}{\textit{Brak pliku \texttt{kod/matrix.cpp} w repozytorium Overleaf.}}
+
+Listing \ref{lst:main_cpp} zawiera program główny w pliku \texttt{main.cpp}, który obsługuje plik wejściowy \texttt{dane.txt} oraz uruchamia testy wszystkich metod dla macierzy małych oraz macierzy o wymiarze $n = 30$.
+
+\IfFileExists{kod/main.cpp}{
+    \lstinputlisting[caption={Plik główny \texttt{main.cpp} testujący funkcjonalność klasy \texttt{matrix} oraz zabezpieczenie mnożenia}, label={lst:main_cpp}]{kod/main.cpp}
+}{\textit{Brak pliku \texttt{kod/main.cpp} w repozytorium Overleaf.}}
+
+\subsection{Trudności implementacyjne oraz analiza pracy z GitHub Copilot}
+
+Podczas pisania kodu z wykorzystaniem wtyczki \textbf{GitHub Copilot} w środowisku Visual Studio przeprowadzono szczegółową analizę jakości kodu generowanego przez sztuczną inteligencję. Zidentyfikowano zarówno obszary, w których AI przyspieszyło pracę, jak i konkretne błędy wymagające ręcznej korekty przez zespół.
+
+\subsubsection{W czym sztuczna inteligencja sobie nie radziła i jakie błędy popełniała?}
+
+\begin{enumerate}
+    \item \textbf{Wisząca referencja (\textit{Dangling Reference}) w operatorach \texttt{+} oraz \texttt{*}:}
+    Wymagania zadania określają sygnatury operatorów jako \texttt{matrix\& operator+(matrix\& m)} oraz \texttt{matrix\& operator*(matrix\& m)}. GitHub Copilot podczas autouzupełniania deklarował wewnątrz tych metod lokalny obiekt \texttt{matrix wynik(n);} i zwracał do niego referencję (\texttt{return wynik;}). Ponieważ obiekt lokalny jest niszczony po wyjściu z funkcji, prowadziło to do błędu krytycznego pamięci. Zespół rozwiązał ten problem, wprowadzając wewnątrz operatorów statyczny bufor cykliczny (\texttt{static matrix bufor[4]}), który bezpiecznie przechowuje wyniki pośrednie obliczeń (rysunek \ref{fig:bufor_ai}).
+
+    \item \textbf{Błąd kompilacji \texttt{C2666} przy operatorach porównania w C++20:}
+    W treści zadania operatory porównania podano bez modyfikatora \texttt{const} na końcu sygnatury (\texttt{bool operator==(const matrix\& m);}). Kod wygenerowany przez AI nie kompilował się w Visual Studio w standardzie C++20 z komunikatem \texttt{C2666: overloaded functions have similar conversions}, a ponadto uniemożliwiał wywołanie \texttt{m.pokaz(i, j)} na obiekcie przekazanym przez \texttt{const matrix\&}. Konieczne było ręczne dopisanie kwalifikatora \texttt{const} na końcu metod \texttt{operator==}, \texttt{operator>}, \texttt{operator<} oraz \texttt{pokaz}.
+
+    \item \textbf{Błędne indeksowanie w metodzie \texttt{diagonalna\_k(int k, int* t)} dla $k < 0$:}
+    AI poprawnie wygenerowało przesunięcie przekątnej w górę dla $k > 0$, jednak dla ujemnego parametru $k$ pętla wygenerowana przez Copilota odwoływała się do elementu \texttt{t[i - k]} zamiast \texttt{t[i]}, co powodowało odczyt spoza tablicy wejściowej \texttt{t}.
+
+    \item \textbf{Kolizje losowanych współrzędnych w metodzie \texttt{losuj(int x)}:}
+    Pierwsza wersja wygenerowana przez AI losowała współrzędne \texttt{rand() \% n} w zwykłej pętli $x$-krotnie, co powodowało wielokrotne nadpisywanie tych samych komórek macierzy. Poprawiono to poprzez tasowanie wektora wszystkich indeksów algorytmem \texttt{std::shuffle}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \node[draw, rounded corners, fill=red!8, minimum width=6.0cm, minimum height=1.2cm, align=center, font=\scriptsize] (bad) at (0, 1.5) {\textbf{Błędny kod wygenerowany przez Copilot}\\Obiekt lokalny \texttt{matrix wynik;} na stosie\\$\rightarrow$ zniszczenie przy \texttt{return wynik;} (\textit{Dangling Reference})};
+        \node[draw, rounded corners, fill=green!8, minimum width=6.4cm, minimum height=1.2cm, align=center, font=\scriptsize] (good) at (7.2, 1.5) {\textbf{Poprawka wprowadzona przez zespół}\\Statyczny bufor cykliczny \texttt{static matrix bufor[4]}\\$\rightarrow$ poprawny i bezpieczny zwrot referencji \texttt{matrix\&}};
+
+        \node[draw, rounded corners, fill=blue!5, minimum width=2.0cm, minimum height=0.8cm, align=center, font=\scriptsize] (b0) at (4.9, -0.3) {\texttt{bufor[0]}\\wynik \texttt{A + B}};
+        \node[draw, rounded corners, fill=blue!5, minimum width=2.1cm, minimum height=0.8cm, align=center, font=\scriptsize] (b1) at (7.2, -0.3) {\texttt{bufor[1]}\\wynik \texttt{(A+B)*C}};
+        \node[draw, rounded corners, fill=blue!5, minimum width=2.0cm, minimum height=0.8cm, align=center, font=\scriptsize] (b2) at (9.5, -0.3) {\texttt{bufor[2..3]}\\kolejne wywołania};
+
+        \draw[->, thick] (good) -- (b1);
+    \end{tikzpicture}
+    \caption{Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}
+    \label{fig:bufor_ai}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{png/copilot_blad.png}{
+        \includegraphics[width=0.90\textwidth]{png/copilot_blad.png}
+    }{
+        \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/copilot\_blad.png]}\vspace{0.8cm}}}
+    }
+    \caption{Zrzut ekranu z edytora Visual Studio przedstawiający korektę kodu wygenerowanego przez GitHub Copilot}
+    \label{fig:copilot_blad}
+\end{figure}
+
+\subsubsection{W czym sztuczna inteligencja pomogła?}
+
+GitHub Copilot okazał się bardzo pomocny przy:
+\begin{itemize}
+    \item błyskawicznym generowaniu powtarzalnych pętli dla metod \texttt{przekatna}, \texttt{pod\_przekatna}, \texttt{nad\_przekatna}, \texttt{szachownica}, \texttt{wiersz} oraz \texttt{kolumna},
+    \item automatycznym wygenerowaniu kompletnych bloków komentarzy dokumentacyjnych w standardzie Doxygen (\texttt{@brief}, \texttt{@param}, \texttt{@return}) dla pliku \texttt{matrix.h},
+    \item szybkim przygotowaniu funkcji generującej dane testowe do pliku \texttt{dane.txt} oraz sekwencji wywołań testowych w \texttt{main.cpp}.
+\end{itemize}
+
+\subsection{Wyniki działania programu, Doxygen oraz historia GitHub}
+
+Po skompilowaniu aplikacji w Visual Studio uruchomiono program główny. W oknie konsoli potwierdzono poprawne działanie wszystkich metod na macierzach $4 \times 4$, poprawne przemnożenie macierzy o wymiarze $30 \times 30$ wczytanych z pliku \texttt{dane.txt} oraz zadziałanie zabezpieczenia przy próbie pomnożenia macierzy $30 \times 30$ przez $35 \times 35$ (rysunek \ref{fig:konsola_wynik}).
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{png/konsola_wynik.png}{
+        \includegraphics[width=0.92\textwidth]{png/konsola_wynik.png}
+    }{
+        \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/konsola\_wynik.png]}\vspace{0.8cm}}}
+    }
+    \caption{Wynik działania programu głównego w oknie konsoli Visual Studio (testy metod, operatorów, macierzy $n=30$ oraz obsługi wyjątków)}
+    \label{fig:konsola_wynik}
+\end{figure}
+
+Następnie wygenerowano dokumentację techniczną w narzędziu \textbf{Doxygen}, uzyskując kompletną dokumentację HTML klasy \texttt{matrix} (rysunek \ref{fig:doxygen_html}).
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{png/doxygen_html.png}{
+        \includegraphics[width=0.92\textwidth]{png/doxygen_html.png}
+    }{
+        \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/doxygen\_html.png]}\vspace{0.8cm}}}
+    }
+    \caption{Wygenerowana dokumentacja klasy \texttt{matrix} w przeglądarce internetowej (narzędzie Doxygen)}
+    \label{fig:doxygen_html}
+\end{figure}
+
+Postępy prac obu członków zespołu utrwalano w repozytorium GitHub za pomocą naprzemiennych commitów (rysunek \ref{fig:git_commits}).
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{png/git_commits.png}{
+        \includegraphics[width=0.92\textwidth]{png/git_commits.png}
+    }{
+        \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.8cm}\texttt{[Miejsce na zrzut: png/git\_commits.png]}\vspace{0.8cm}}}
+    }
+    \caption{Historia zatwierdzonych zmian (commitów) obu autorów w zdalnym repozytorium GitHub}
+    \label{fig:git_commits}
+\end{figure}
+
+\subsection{Prompty wydawane podczas tworzenia kodu (prawa autorskie)}
+
+W tabeli \ref{tab:prompty} zestawiono chronologicznie wszystkie prompty wydawane asystentowi GitHub Copilot przez obu autorów projektu w trakcie wytwarzania oprogramowania.
+
+\begin{table}[H]
+    \centering
+    \caption{Lista promptów wydawanych narzędziu GitHub Copilot podczas realizacji projektu}
+    \label{tab:prompty}
+    \begin{tabular}{|p{0.7cm}|p{2.6cm}|p{6.4cm}|p{3.1cm}|}
+        \hline
+        \textbf{Lp.} & \textbf{Autor} & \textbf{Treść promptu wydanego w GitHub Copilot} & \textbf{Status / Korekta} \\
+        \hline
+        1 & Tomasz Jelito & \textit{„Napisz deklarację klasy matrix w C++ przechowującej macierz kwadratową n x n w tablicy jednowymiarowej zarządzanej przez std::unique\_ptr<int[]> z konstruktorami i metodą alokuj(int n).”} & Zaakceptowano i uzupełniono o pole \texttt{pojemnosc}. \\
+        \hline
+        2 & Tomasz Jelito & \textit{„Zaimplementuj metodę alokuj(int n), która alokuje pamięć tylko gdy jest jej mniej niż n*n, a w przeciwnym razie zostawia bufor bez zmian.”} & Zaakceptowano po dodaniu zerowania elementów. \\
+        \hline
+        3 & Tomasz Jelito & \textit{„Napisz definicje metod dowroc(), przekatna(), pod\_przekatna(), nad\_przekatna() oraz szachownica() dla klasy matrix.”} & Wykorzystano bezpośrednio w \texttt{matrix.cpp}. \\
+        \hline
+        4 & Tomasz Jelito & \textit{„Zaimplementuj metodę losuj(int x) losującą x pozycji w macierzy i wpisującą w nie cyfry od 0 do 9.”} & Zmodyfikowano ręcznie z użyciem \texttt{std::shuffle}. \\
+        \hline
+        5 & Tomasz Jelito & \textit{„Napisz metodę diagonalna\_k(int k, int* t) przesuwającą przekątną w górę dla k>0 oraz w dół dla k<0.”} & Poprawiono błędny indeks tablicy \texttt{t} dla $k < 0$. \\
+        \hline
+        6 & Jakub Basta & \textit{„Zaimplementuj przeładowane operatory +, *, - dla klasy matrix oraz operatory zaprzyjaźnione int + matrix, int * matrix, int - matrix.”} & Zastąpiono lokalne zmienne statycznym buforem \texttt{bufor[4]}. \\
+        \hline
+        7 & Jakub Basta & \textit{„Dodaj w operator*(matrix\& m) zabezpieczenie rzucające wyjątek std::invalid\_argument, gdy wymiary macierzy się różnią.”} & Zaakceptowano i przetestowano w \texttt{main.cpp}. \\
+        \hline
+        8 & Jakub Basta & \textit{„Napisz operatory postinkrementacji A++, postdekrementacji A--, operatory +=, -=, *= oraz operator()(double d).”} & Wykorzystano bezpośrednio w \texttt{matrix.cpp}. \\
+        \hline
+        9 & Jakub Basta & \textit{„Napraw błąd kompilatora Visual Studio C2666 przy operator== w C++20 dla operatorów ==, > oraz <.”} & Dopisano kwalifikator \texttt{const} na końcu sygnatur. \\
+        \hline
+        10 & Tomasz Jelito & \textit{„Wygeneruj komentarze w standardzie Doxygen (@brief, @param, @return) dla całego pliku nagłówkowego matrix.h.”} & Wykorzystano do wygenerowania dokumentacji HTML. \\
+        \hline
+        11 & Jakub Basta & \textit{„Napisz w main.cpp funkcję tworzącą plik dane.txt oraz testy dla macierzy 30x30 i obsługi wyjątków.”} & Rozbudowano o testy wszystkich metod z zadania. \\
+        \hline
+    \end{tabular}
+\end{table}

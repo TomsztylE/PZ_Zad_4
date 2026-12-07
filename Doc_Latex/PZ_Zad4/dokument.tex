@@ -1,0 +1,88 @@
+\documentclass[12pt,twoside,a4paper,openany]{article}
+
+    \input{preambula_pakiety.tex}
+    \input{preambula_ustawienia.tex}
+
+    % polecenia zdefiniowane w pakiecie strona_tytulowa.sty
+    \title{Implementacja klasy macierzy kwadratowej (matrix) \\z zastosowaniem GitHub Copilot}
+    \author{Jelito Tomasz}
+    \authorI{Basta Jakub}
+    \authorII{}
+	\uczelnia{AKADEMIA NAUK STOSOWANYCH \\W NOWYM SĄCZU}
+    \instytut{Wydział Nauk Inżynieryjnych}
+    \kierunek{Katedra Informatyki}
+    \praca{DOKUMENTACJA PROJEKTOWA}
+    \przedmiot{ZAAWANSOWANE PROGRAMOWANIE}
+    \prowadzacy{mgr inż. Dawid Kotlarski}
+    \rok{2026}
+
+% definicja składni mikrotik
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{MT}{Verbatim}%
+{commandchars=\+\[\],fontsize=\small,formatcom=\color{red},frame=lines,baselinestretch=1,} 
+\let\mt\verb 
+
+\usepackage{pdfpages}
+			
+\begin{document}
+   
+    \renewcommand{\figurename}{Rys.}
+    \renewcommand{\tablename}{Tab.}
+    \thispagestyle{empty}
+    \stronatytulowa
+ 
+    \pagestyle{fancy}
+    \newpage
+
+    % formatowanie spisu treści i nagłówków
+    \renewcommand{\cftbeforesecskip}{8pt}
+    \renewcommand{\cftsecafterpnum}{\vskip 8pt}
+    \renewcommand{\cftparskip}{3pt}
+    \renewcommand{\cfttoctitlefont}{\Large\bfseries\sffamily}
+    \renewcommand{\cftsecfont}{\bfseries\sffamily}
+    \renewcommand{\cftsubsecfont}{\sffamily}
+    \renewcommand{\cftsubsubsecfont}{\sffamily}
+    \renewcommand{\cftparafont}{\sffamily}
+     
+    \tableofcontents
+    \thispagestyle{fancy}
+    \newpage
+
+%%%%%%%%%%%%%%%%%%% treść główna dokumentu %%%%%%%%%%%%%%%%%%%%%%%%%
+
+   \input{tex/rozdzial1.tex}
+   \input{tex/rozdzial2.tex}
+   \input{tex/rozdzial3.tex}
+   \input{tex/rozdzial4.tex}
+   \input{tex/rozdzial5.tex}
+       
+%%%%%%%%%%%%%%%%%%% koniec treść główna dokumentu %%%%%%%%%%%%%%%%%%%%%
+	\newpage
+    \addcontentsline{toc}{section}{Literatura}
+    \nocite{*}
+	\printbibliography
+
+    \newpage
+    \hypersetup{linkcolor=black}
+    \renewcommand{\cftparskip}{3pt}
+    \clearpage
+    \renewcommand{\cftloftitlefont}{\Large\bfseries\sffamily}
+    \listoffigures
+    \addcontentsline{toc}{section}{Spis rysunków}
+	\thispagestyle{fancy}
+	
+    \newpage
+    \renewcommand{\cftlottitlefont}{\Large\bfseries\sffamily}
+    \def\listtablename{Spis tabel}
+    \addcontentsline{toc}{section}{Spis tabel}\listoftables 
+	\thispagestyle{fancy}
+	
+	\newpage
+	\renewcommand{\cftlottitlefont}{\Large\bfseries\sffamily}
+	\renewcommand\lstlistlistingname{Spis listingów}
+	\addcontentsline{toc}{section}{Spis listingów}\lstlistoflistings 
+	\thispagestyle{fancy}
+	
+    \newpage
+    \todos
+\end{document}

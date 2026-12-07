@@ -1,0 +1,11 @@
+\babel@toc {polish}{}\relax 
+\contentsline {figure}{\numberline {{1}.1}{\ignorespaces Ekosystem narzędzi programistycznych oraz przepływ artefaktów w projekcie P4}}{5}{figure.caption.1}%
+\contentsline {figure}{\numberline {{2}.1}{\ignorespaces Odwzorowanie macierzy kwadratowej w jednowymiarowym bloku pamięci dynamicznej oraz idea działania metod \texttt {diagonalna} i \texttt {diagonalna\_k}}}{7}{figure.caption.3}%
+\contentsline {figure}{\numberline {{3}.1}{\ignorespaces Struktura rozwiązania w środowisku Visual Studio z podziałem na pliki \texttt {matrix.h}, \texttt {matrix.cpp} oraz \texttt {main.cpp}}}{10}{figure.caption.5}%
+\contentsline {figure}{\numberline {{3}.2}{\ignorespaces Diagram klas UML przedstawiający strukturę oraz interfejs klasy \texttt {matrix}}}{11}{figure.caption.6}%
+\contentsline {figure}{\numberline {{4}.1}{\ignorespaces Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}}{29}{figure.caption.8}%
+\contentsline {figure}{\numberline {{4}.2}{\ignorespaces Zrzut ekranu z edytora Visual Studio przedstawiający korektę kodu wygenerowanego przez GitHub Copilot}}{29}{figure.caption.9}%
+\contentsline {figure}{\numberline {{4}.3}{\ignorespaces Wynik działania programu głównego w oknie konsoli Visual Studio (testy metod, operatorów, macierzy $n=30$ oraz obsługi wyjątków)}}{30}{figure.caption.10}%
+\contentsline {figure}{\numberline {{4}.4}{\ignorespaces Wygenerowana dokumentacja klasy \texttt {matrix} w przeglądarce internetowej (narzędzie Doxygen)}}{30}{figure.caption.11}%
+\contentsline {figure}{\numberline {{4}.5}{\ignorespaces Historia zatwierdzonych zmian (commitów) obu autorów w zdalnym repozytorium GitHub}}{31}{figure.caption.12}%
+\contentsline {figure}{\numberline {{5}.1}{\ignorespaces Cztery filary inżynierskie zrealizowanego projektu klasy \texttt {matrix}}}{33}{figure.caption.14}%

@@ -1,0 +1,39 @@
+\section{Wnioski}
+
+\subsection{Podsumowanie techniczne}
+
+Realizacja projektu P4 pozwoliła na stworzenie kompletnego, obiektowego silnika macierzy kwadratowych w języku C++. Zastosowanie jednowymiarowej reprezentacji danych w połączeniu z inteligentnym wskaźnikiem \texttt{std::unique\_ptr<int[]>} zapewniło pełne bezpieczeństwo zarządzania pamięcią dynamiczną (brak wycieków pamięci zgodnie z idiomem RAII) oraz wysoką wydajność obliczeń dla macierzy o wymiarze $n = 30$ i większych. Rozdzielenie pojemności fizycznej bufora od logicznego wymiaru w metodzie \texttt{alokuj(int n)} wyeliminowało zbędne realokacje pamięci, a walidacja wymiarów w operatorze mnożenia skutecznie zabezpieczyła aplikację przed błędami matematycznymi.
+
+\subsection{Aspekty inżynieryjne i współpraca z GitHub Copilot}
+
+Praca w zespole dwuosobowym w oparciu o wspólne repozytorium GitHub potwierdziła skuteczność podziału projektu na niezależne, synchronizowane etapy. Z kolei doświadczenia zebrane podczas pracy z narzędziem \textbf{GitHub Copilot} pokazały, że asystenci AI znacząco przyspieszają pisanie powtarzalnego kodu oraz komentarzy Doxygen, jednak wymagają stałej kontroli merytorycznej. Wykryte i poprawione błędy — takie jak wisząca referencja w operatorach zwracających \texttt{matrix\&}, wymagania standardu C++20 wobec kwalifikatora \texttt{const} czy błędne indeksowanie przy ujemnym przesunięciu przekątnej — udowodniły konieczność krytycznej weryfikacji kodu generowanego przez sztuczną inteligencję.
+
+Podsumowanie czterech głównych filarów inżynierskich zrealizowanych w ramach projektu przedstawiono na rysunku \ref{fig:filary_projektu}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \node[draw, fill=gray!15, minimum width=14.0cm, minimum height=0.85cm, align=center, font=\small\bfseries] (top) at (0, 2.3) {NIEZAWODNE I BEZPIECZNE PAMIĘCIOWO OPROGRAMOWANIE W C++};
+
+        \node[draw, rounded corners, fill=blue!7, minimum width=3.2cm, minimum height=2.7cm, text width=2.9cm, align=center, font=\footnotesize] (p1) at (-5.4, 0.2) {
+            \textbf{Zarządzanie pamięcią}\\[0.2cm]
+            Inteligentny wskaźnik \texttt{std::unique\_ptr} oraz optymalizacja w \texttt{alokuj(n)}
+        };
+        \node[draw, rounded corners, fill=green!7, minimum width=3.2cm, minimum height=2.7cm, text width=2.9cm, align=center, font=\footnotesize] (p2) at (-1.8, 0.2) {
+            \textbf{Klasa \texttt{matrix}}\\[0.2cm]
+            Komplet metod, operatory, testy $n=30$ i kontrola wymiarów
+        };
+        \node[draw, rounded corners, fill=orange!8, minimum width=3.2cm, minimum height=2.7cm, text width=2.9cm, align=center, font=\footnotesize] (p3) at (1.8, 0.2) {
+            \textbf{GitHub Copilot}\\[0.2cm]
+            Wsparcie AI, analiza błędów modelu oraz rejestr promptów
+        };
+        \node[draw, rounded corners, fill=purple!7, minimum width=3.2cm, minimum height=2.7cm, text width=2.9cm, align=center, font=\footnotesize] (p4) at (5.4, 0.2) {
+            \textbf{Praca zespołowa}\\[0.2cm]
+            Wspólne repozytorium GitHub, Doxygen oraz raport \LaTeX
+        };
+
+        \node[draw, fill=gray!15, minimum width=14.0cm, minimum height=0.85cm, align=center, font=\small\bfseries] (bottom) at (0, -1.9) {STANDARDY INŻYNIERII OPROGRAMOWANIA (RAII, KONTROLA WERSJI, DOKUMENTACJA)};
+    \end{tikzpicture}
+    \caption{Cztery filary inżynierskie zrealizowanego projektu klasy \texttt{matrix}}
+    \label{fig:filary_projektu}
+\end{figure}
