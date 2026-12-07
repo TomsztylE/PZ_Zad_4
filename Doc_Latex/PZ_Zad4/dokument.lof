@@ -4,9 +4,9 @@
 \contentsline {figure}{\numberline {{3}.1}{\ignorespaces Struktura rozwiązania w środowisku Visual Studio z podziałem na pliki \texttt {matrix.h}, \texttt {matrix.cpp} oraz \texttt {main.cpp}}}{10}{figure.caption.5}%
 \contentsline {figure}{\numberline {{3}.2}{\ignorespaces Diagram klas UML przedstawiający strukturę oraz interfejs klasy \texttt {matrix}}}{11}{figure.caption.6}%
 \contentsline {figure}{\numberline {{4}.1}{\ignorespaces Okno GitHub Copilot Chat w środowisku Visual Studio z widocznym promptem użytkownika oraz wygenerowaną odpowiedzią AI}}{29}{figure.caption.8}%
-\contentsline {figure}{\numberline {{4}.2}{\ignorespaces Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}}{30}{figure.caption.9}%
-\contentsline {figure}{\numberline {{4}.3}{\ignorespaces Zrzut ekranu z edytora Visual Studio przedstawiający ręczną korektę kodu wygenerowanego przez GitHub Copilot}}{30}{figure.caption.10}%
-\contentsline {figure}{\numberline {{4}.4}{\ignorespaces Wynik działania programu głównego w oknie konsoli Visual Studio (testy metod, operatorów, macierzy $n=30$ oraz obsługi wyjątków)}}{31}{figure.caption.11}%
-\contentsline {figure}{\numberline {{4}.5}{\ignorespaces Dokumentacja klasy \texttt {matrix} wygenerowana przez narzędzie Doxygen i skompilowana do formatu PDF za pośrednictwem serwisu Overleaf}}{32}{figure.caption.12}%
-\contentsline {figure}{\numberline {{4}.6}{\ignorespaces Historia zatwierdzonych zmian (commitów) obu autorów w zdalnym repozytorium GitHub}}{32}{figure.caption.13}%
-\contentsline {figure}{\numberline {{5}.1}{\ignorespaces Cztery filary inżynierskie zrealizowanego projektu klasy \texttt {matrix}}}{35}{figure.caption.14}%
+\contentsline {figure}{\numberline {{4}.2}{\ignorespaces Rozwiązanie problemu wiszącej referencji wygenerowanej przez GitHub Copilot poprzez zastosowanie bufora cyklicznego}}{31}{figure.caption.9}%
+\contentsline {figure}{\numberline {{4}.3}{\ignorespaces Zrzut ekranu z edytora Visual Studio przedstawiający ręczną korektę kodu wygenerowanego przez GitHub Copilot}}{32}{figure.caption.10}%
+\contentsline {figure}{\numberline {{4}.4}{\ignorespaces Wynik działania programu głównego w oknie konsoli Visual Studio (testy metod, operatorów, macierzy $n=30$ oraz obsługi wyjątków)}}{34}{figure.caption.11}%
+\contentsline {figure}{\numberline {{4}.5}{\ignorespaces Dokumentacja klasy \texttt {matrix} wygenerowana przez narzędzie Doxygen i skompilowana do formatu PDF za pośrednictwem serwisu Overleaf}}{34}{figure.caption.12}%
+\contentsline {figure}{\numberline {{4}.6}{\ignorespaces Historia zatwierdzonych zmian (commitów) obu autorów w zdalnym repozytorium GitHub}}{35}{figure.caption.13}%
+\contentsline {figure}{\numberline {{5}.1}{\ignorespaces Cztery filary inżynierskie zrealizowanego projektu klasy \texttt {matrix}}}{38}{figure.caption.14}%

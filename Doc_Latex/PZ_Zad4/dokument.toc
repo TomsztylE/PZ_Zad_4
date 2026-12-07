@@ -15,14 +15,14 @@
 \contentsline {subsection}{\numberline {4.1}Struktura plików źródłowych}{13}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Prezentacja listingów źródłowych}{13}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Charakterystyka narzędzia GitHub Copilot i przebieg współpracy z AI}{28}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.3.1}Trudności implementacyjne — w czym AI sobie nie radziło i jakie błędy popełniało?}{29}{subsubsection.4.3.1}%
-\contentsline {subsubsection}{\numberline {4.3.2}W czym sztuczna inteligencja pomogła?}{30}{subsubsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.4}Wyniki działania programu, Doxygen PDF (Overleaf) oraz historia GitHub}{31}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Rejestr promptów wydawanych podczas tworzenia kodu (prawa autorskie)}{32}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Wnioski}{34}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Podsumowanie techniczne}{34}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Aspekty inżynieryjne i współpraca z GitHub Copilot}{35}{subsection.5.2}%
-\contentsline {section}{Literatura}{36}{figure.caption.14}%
-\contentsline {section}{Spis rysunków}{37}{section*.15}%
-\contentsline {section}{Spis tabel}{38}{section*.15}%
-\contentsline {section}{Spis listingów}{39}{section*.15}%
+\contentsline {subsubsection}{\numberline {4.3.1}Trudności implementacyjne — w czym AI sobie nie radziło i jakie błędy popełniało?}{30}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}W czym sztuczna inteligencja pomogła?}{33}{subsubsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.4}Wyniki działania programu, Doxygen PDF (Overleaf) oraz historia GitHub}{33}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Rejestr promptów wydawanych podczas tworzenia kodu (prawa autorskie)}{35}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Wnioski}{37}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Podsumowanie techniczne}{37}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Aspekty inżynieryjne i współpraca z GitHub Copilot}{37}{subsection.5.2}%
+\contentsline {section}{Literatura}{39}{figure.caption.14}%
+\contentsline {section}{Spis rysunków}{40}{section*.15}%
+\contentsline {section}{Spis tabel}{41}{section*.15}%
+\contentsline {section}{Spis listingów}{42}{section*.15}%

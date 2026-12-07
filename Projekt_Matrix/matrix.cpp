@@ -136,18 +136,17 @@ matrix& matrix::diagonalna_k(int k, int* t) {
     if (!t || !dane) return *this;
     for (int i = 0; i < n * n; ++i) dane[i] = 0;
 
-    if (k == 0) {
-        for (int i = 0; i < n; ++i) {
-            wstaw(i, i, t[i]);
-        }
+    if (k >= n || k <= -n) {
+        return *this;
     }
-    else if (k > 0) {
+
+    if (k >= 0) {
         for (int i = 0; i < n - k; ++i) {
             wstaw(i, i + k, t[i]);
         }
     }
     else {
-        int przesuniecie = -k;
+        const int przesuniecie = -k;
         for (int i = 0; i < n - przesuniecie; ++i) {
             wstaw(i + przesuniecie, i, t[i]);
         }
